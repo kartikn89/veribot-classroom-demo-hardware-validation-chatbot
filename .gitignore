@@ -221,3 +221,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# VeriBot-specific local data and generated artifacts
+data/*
+!data/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+evidence/screenshots/*
+!evidence/screenshots/.gitkeep
+evidence/transcripts/*
+!evidence/transcripts/.gitkeep
+
+# Downloaded model weights and caches
+models/
+model/
+hf_cache/
+.cache/huggingface/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Local secrets and environment overrides
+.env.*
+!.env.example
