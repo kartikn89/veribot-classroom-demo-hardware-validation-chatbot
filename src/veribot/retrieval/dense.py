@@ -22,17 +22,30 @@ class Encoder(Protocol):
 
 
 class SentenceTransformerEncoder:
-    """Lazy CPU encoder. Embeddings are L2-normalised so cosine similarity is a dot product."""
+    """Lazy CPU encoder. Embeddings are L2-normalised so cosine similarity is a dot product.
 
-    def __init__(self, model_id: str = "sentence-transformers/all-MiniLM-L6-v2"):
+    Attempts local Hugging Face cache loading first (`local_files_only=True`) so offline or
+    firewalled runs do not stall on Hub retry timeouts when weights are already cached.
+    """
+
+    def __init__(self, model_id: str = "sentence-transformers/all-MiniLM-L6-v2", local_only: bool = False):
         self.model_id = model_id
+        self.local_only = local_only
         self._model = None
 
     def _load(self):
         if self._model is None:
             try:
                 from sentence_transformers import SentenceTransformer
-                self._model = SentenceTransformer(self.model_id, device="cpu")   # never the GPU
+                try:
+                    self._model = SentenceTransformer(self.model_id, device="cpu", local_files_only=True)
+                except TypeError:
+                    # Minimal test doubles that do not accept local_files_only
+                    self._model = SentenceTransformer(self.model_id, device="cpu")
+                except Exception:                                              # noqa: BLE001
+                    if self.local_only:
+                        raise
+                    self._model = SentenceTransformer(self.model_id, device="cpu")   # never the GPU
             except Exception as exc:                                              # noqa: BLE001
                 raise DenseUnavailable(f"embedding model '{self.model_id}' could not be loaded "
                                        f"({type(exc).__name__})") from exc
