@@ -1,0 +1,20 @@
+﻿{
+  "label": "rajendra-windows11-py312-laptop",
+  "python": "3.12.12",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "streamlit": "1.68.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "accelerate": "NOT IMPORTABLE (ModuleNotFoundError)",
+    "huggingface_hub": "2.6.0",
+    "safetensors": "0.8.0",
+    "sentence_transformers": "6.3.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0"
+  },
+  "cuda_available": false,
+  "cuda_build": null,
+  "sqlite_fts5": true,
+  "sqlite_version": "3.50.4"
+}

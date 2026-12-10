@@ -1,82 +1,178 @@
 {
- "description": "Labelled retrieval queries over the PLACEHOLDER corpus (tiny; for harness validation only). Labels were written before running any retriever.",
+ "description": "Labelled retrieval queries over the PLACEHOLDER corpus (17 records). Each query carries a labelled_when field. Q01-Q10 were labelled before any retriever was run (baseline build). Q11-Q15 (semantic paraphrases) were added after seeing the 10-query BM25 and hybrid results. Q16-Q18 (exact record IDs) were added after observing that Hybrid and Dense-only tied on Q01-Q15. Only Q01-Q10 is free of post-hoc selection; results are reported per subset.",
  "queries": [
   {
    "id": "Q01",
+   "category": "lexical",
    "query": "boot",
    "relevant": [
     "ALPHA-REQ-01",
     "ALPHA-TC-01"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q02",
+   "category": "lexical",
    "query": "cold start",
    "relevant": [
     "ALPHA-TC-01"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q03",
+   "category": "lexical",
    "query": "power sequencing",
    "relevant": [
     "ALPHA-REQ-02",
     "ALPHA-TC-02"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q04",
+   "category": "lexical",
    "query": "thermal",
    "relevant": [
     "ALPHA-REQ-03",
     "ALPHA-TC-03",
     "ALPHA-TC-04"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q05",
+   "category": "lexical",
    "query": "temperature cycling",
    "relevant": [
     "ALPHA-TC-03",
     "ALPHA-TC-04"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q06",
+   "category": "lexical",
    "query": "serial console",
    "relevant": [
     "ALPHA-REQ-04",
     "ALPHA-TC-05"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q07",
+   "category": "lexical",
    "query": "loopback",
    "relevant": [
     "ALPHA-TC-05"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q08",
+   "category": "lexical",
    "query": "soak",
    "relevant": [
     "ALPHA-TC-06"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q09",
+   "category": "lexical",
    "query": "operating system startup",
    "relevant": [
     "ALPHA-REQ-01",
     "ALPHA-TC-01"
-   ]
+   ],
+   "labelled_when": "before-any-run"
   },
   {
    "id": "Q10",
+   "category": "lexical",
    "query": "power rail capture",
    "relevant": [
     "ALPHA-TC-02"
-   ]
+   ],
+   "labelled_when": "before-any-run"
+  },
+  {
+   "id": "Q11",
+   "category": "semantic",
+   "query": "UART terminal communication",
+   "relevant": [
+    "ALPHA-REQ-04",
+    "ALPHA-TC-05"
+   ],
+   "labelled_when": "after-10-query-results"
+  },
+  {
+   "id": "Q12",
+   "category": "semantic",
+   "query": "overheating stress check",
+   "relevant": [
+    "ALPHA-REQ-03",
+    "ALPHA-TC-04"
+   ],
+   "labelled_when": "after-10-query-results"
+  },
+  {
+   "id": "Q13",
+   "category": "semantic",
+   "query": "voltage supply ramp order",
+   "relevant": [
+    "ALPHA-REQ-02",
+    "ALPHA-TC-02"
+   ],
+   "labelled_when": "after-10-query-results"
+  },
+  {
+   "id": "Q14",
+   "category": "semantic",
+   "query": "subzero freezing chamber",
+   "relevant": [
+    "ALPHA-REQ-03",
+    "ALPHA-TC-03"
+   ],
+   "labelled_when": "after-10-query-results"
+  },
+  {
+   "id": "Q15",
+   "category": "semantic",
+   "query": "continuous endurance burn-in",
+   "relevant": [
+    "ALPHA-TC-06"
+   ],
+   "labelled_when": "after-10-query-results"
+  },
+  {
+   "id": "Q16",
+   "category": "identifier",
+   "query": "ALPHA-TC-05",
+   "relevant": [
+    "ALPHA-TC-05"
+   ],
+   "labelled_when": "after-hybrid-dense-tie"
+  },
+  {
+   "id": "Q17",
+   "category": "identifier",
+   "query": "ALPHA-DEF-02",
+   "relevant": [
+    "ALPHA-DEF-02"
+   ],
+   "labelled_when": "after-hybrid-dense-tie"
+  },
+  {
+   "id": "Q18",
+   "category": "identifier",
+   "query": "ALPHA-REQ-04",
+   "relevant": [
+    "ALPHA-REQ-04"
+   ],
+   "labelled_when": "after-hybrid-dense-tie"
   }
  ]
 }

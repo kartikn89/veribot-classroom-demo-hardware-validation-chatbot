@@ -17,6 +17,7 @@ from veribot.retrieval.rrf import DEFAULT_K, rrf_fuse
 from veribot.services import indexing
 
 DEPTH = 20
+VALID_STRATEGIES = ("hybrid", "lexical", "dense")
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,7 @@ class SearchResponse:
     hits: list[Hit]
     notes: list[str] = field(default_factory=list)
     latency_ms: float = 0.0
+    degraded: bool = False
 
 
 class RetrievalCoordinator:
@@ -82,43 +84,60 @@ class RetrievalCoordinator:
         return len(missing)
 
     # ------------------------------------------------------------------ query
-    def search(self, query: str, project_id: str | None = None, top_k: int = 5) -> SearchResponse:
+    def search(self, query: str, project_id: str | None = None, top_k: int = 5,
+               strategy: str = "hybrid") -> SearchResponse:
+        if strategy not in VALID_STRATEGIES:
+            raise ValueError(f"unknown retrieval strategy: {strategy!r}; expected one of {VALID_STRATEGIES}")
         t0 = time.perf_counter()
         notes: list[str] = []
         lexical: list[tuple[str, str]] = []
         dense: list[tuple[str, str]] = []
-        expr = match_expression(query)
-        with self.db.read() as uow:
-            if expr:
-                lexical = [(h["source_type"], h["source_id"]) for h in
-                           uow.search.fts_query(expr, project_id, self.depth)]
+        if strategy in ("hybrid", "lexical"):
+            expr = match_expression(query)
+            with self.db.read() as uow:
+                if expr:
+                    lexical = [(h["source_type"], h["source_id"]) for h in
+                               uow.search.fts_query(expr, project_id, self.depth)]
         dense_ok = False
-        if self.encoder is not None and query.strip():
-            try:
-                self.ensure_embeddings()
-                qv = self.encoder.encode([query])[0]
-                with self.db.read() as uow:
-                    rows = uow.search.embeddings(self.encoder.model_id, project_id)
-                if rows:
-                    mat = np.vstack([from_blob(r["vector"], r["dim"]) for r in rows])
-                    sims = mat @ qv
-                    order = sorted(range(len(rows)), key=lambda i: (-float(sims[i]), rows[i]["source_type"],
-                                                                      rows[i]["source_id"]))[: self.depth]
-                    dense = [(rows[i]["source_type"], rows[i]["source_id"]) for i in order]
-                dense_ok = True
-            except DenseUnavailable as exc:
-                notes.append(f"Dense retrieval unavailable ({exc}); showing lexical (BM25) results only.")
-        elif self.encoder is None:
-            notes.append("No embedding model configured; showing lexical (BM25) results only.")
+        degraded = False
+        if strategy in ("hybrid", "dense"):
+            if self.encoder is not None and query.strip():
+                try:
+                    self.ensure_embeddings()
+                    qv = self.encoder.encode([query])[0]
+                    with self.db.read() as uow:
+                        rows = uow.search.embeddings(self.encoder.model_id, project_id)
+                    if rows:
+                        mat = np.vstack([from_blob(r["vector"], r["dim"]) for r in rows])
+                        sims = mat @ qv
+                        order = sorted(range(len(rows)), key=lambda i: (-float(sims[i]), rows[i]["source_type"],
+                                                                          rows[i]["source_id"]))[: self.depth]
+                        dense = [(rows[i]["source_type"], rows[i]["source_id"]) for i in order]
+                    dense_ok = True
+                except DenseUnavailable as exc:
+                    degraded = True
+                    fallback = "showing lexical (BM25) results only." if strategy == "hybrid" else "no dense results."
+                    notes.append(f"Dense retrieval unavailable ({exc}); {fallback}")
+            elif self.encoder is None:
+                degraded = True
+                fallback = "showing lexical (BM25) results only." if strategy == "hybrid" else "no dense results."
+                notes.append(f"No embedding model configured; {fallback}")
 
-        lists = {"lexical": lexical}
-        if dense_ok:
+        lists: dict[str, list[tuple[str, str]]] = {}
+        if strategy in ("hybrid", "lexical"):
+            lists["lexical"] = lexical
+        if strategy in ("hybrid", "dense") and dense_ok:
             lists["dense"] = dense
-        fused = rrf_fuse(lists, self.k)[:top_k * 3]
-        mode = ("hybrid" if dense_ok and lexical else "dense-only" if dense_ok else
-                "lexical-only" if lexical else "empty")
+        fused = rrf_fuse(lists, self.k)[:top_k * 3] if lists else []
+        if strategy == "lexical":
+            mode = "lexical-only" if lexical else "empty"
+        elif strategy == "dense":
+            mode = "dense-only" if (dense_ok and dense) else "empty"
+        else:
+            mode = ("hybrid" if dense_ok and lexical else "dense-only" if (dense_ok and dense) else
+                    "lexical-only" if lexical else "empty")
         hits = self._materialise(fused, top_k)
-        return SearchResponse(query, mode, hits, notes, (time.perf_counter() - t0) * 1000)
+        return SearchResponse(query, mode, hits, notes, (time.perf_counter() - t0) * 1000, degraded)
 
     def _materialise(self, fused: list[dict], top_k: int) -> list[Hit]:
         """Fetch CURRENT source records; drop hits whose source no longer exists (stale index)."""
