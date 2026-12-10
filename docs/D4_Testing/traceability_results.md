@@ -1,6 +1,6 @@
 # Traceability results (generated from a real pytest run)
 
-Run: `pytest` -> **122/122 tests passed**. Regenerate with `python scripts/trace_report.py`.
+Run: `pytest` -> **125/125 tests passed**. Regenerate with `python scripts/trace_report.py`.
 
 Statuses come only from executed tests. `NOT AUTOMATED` rows still need the review or environment evidence named.
 
@@ -40,22 +40,22 @@ Statuses come only from executed tests. `NOT AUTOMATED` rows still need the revi
 | NFR-02 | Qwen2.5-3B via Transformers (no substitution) | `E-MODEL-01` | NOT AUTOMATED - run scripts/model_smoke.py once on the institutional GPU |
 |  |  | `T-LLM-01` | PASS (9/9 tests) |
 | NFR-03 | FTS5/BM25 + Sentence Transformers + RRF | `T-RETR-01` | PASS (3/3 tests) |
-|  |  | `T-RETR-02` | PASS (3/3 tests) |
+|  |  | `T-RETR-02` | PASS (5/5 tests) |
 |  |  | `T-RETR-03` | PASS (3/3 tests) |
-|  |  | `T-RETR-04` | PASS (2/2 tests) |
-|  |  | `E-RETR-01` | NOT AUTOMATED - run evaluation/run_evaluation.py --dense where the embedding model is available |
+|  |  | `T-RETR-04` | PASS (3/3 tests) |
+|  |  | `E-RETR-01` | MEASURED (placeholder corpus, CPU) - Hybrid Recall@5=0.944, MRR=0.861 vs BM25 Recall@5=0.694, Dense Recall@5=0.944 (see evidence/evaluation/results.md) |
 | NFR-04 | Custom orchestration, no LangChain/LangGraph | `R-ARCH-01` | PASS (6/6 tests) |
 |  |  | `R-DEP-01` | PASS (2/2 tests) |
 | NFR-05 | Transaction-safe writes (BEGIN IMMEDIATE) | `T-TXN-01` | PASS (1/1 tests) |
 |  |  | `T-TXN-02` | PASS (2/2 tests) |
 |  |  | `R-DATA-01` | NOT AUTOMATED - schema review (see docs/D3_Implementation/review_checklist.md) |
 | NFR-06 | Institutional stack preserved | `R-DEP-01` | PASS (2/2 tests) |
-|  |  | `E-ENV-01` | NOT AUTOMATED - run scripts/env_inventory.py on each machine |
+|  |  | `E-ENV-01` | PARTIAL - local Windows 11 / Python 3.12 recorded in evidence/environment/; institutional GPU pending |
 |  |  | `E-MODEL-01` | NOT AUTOMATED - run scripts/model_smoke.py once on the institutional GPU |
-| NFR-07 | GPU budget; CPU embeddings | `T-RETR-04` | PASS (2/2 tests) |
-|  |  | `E-ENV-01` | NOT AUTOMATED - run scripts/env_inventory.py on each machine |
+| NFR-07 | GPU budget; CPU embeddings | `T-RETR-04` | PASS (3/3 tests) |
+|  |  | `E-ENV-01` | PARTIAL - local Windows 11 / Python 3.12 recorded in evidence/environment/; institutional GPU pending |
 | NFR-08 | GitHub history preserved | `R-REPO-01` | NOT AUTOMATED - inspect GitHub history by hand |
-| NFR-09 | Local Windows 11 / Python version recorded | `E-ENV-01` | NOT AUTOMATED - run scripts/env_inventory.py on each machine |
+| NFR-09 | Local Windows 11 / Python version recorded | `E-ENV-01` | PARTIAL - local Windows 11 / Python 3.12 recorded in evidence/environment/; institutional GPU pending |
 | NFR-10 | Model cannot access DB | `T-BOUNDARY-01` | PASS (4/4 tests) |
 |  |  | `R-ARCH-01` | PASS (6/6 tests) |
 | NFR-11 | D2 documentation with Mermaid | `R-DOC-01` | NOT AUTOMATED - cross-document consistency review by the team |
@@ -89,8 +89,8 @@ Statuses come only from executed tests. `NOT AUTOMATED` rows still need the revi
 | `T-RESULT-02` | PASS (3/3 tests) | test_result_02_replayed_key_returns_first_outcome_without_repeating, test_result_02_replayed_verification_does_not_add_a_second_event, test_result_02_double_confirm_in_chat_is_safe |
 | `T-RESULT-03` | PASS (1/1 tests) | test_result_03_simulation_is_labelled_and_writes_nothing |
 | `T-RETR-01` | PASS (3/3 tests) | test_retr_01_rrf_formula_k60, test_retr_01_tie_break_is_stable_source_id_order, test_retr_01_duplicates_within_a_list_count_once |
-| `T-RETR-02` | PASS (3/3 tests) | test_retr_02_hits_have_ids_scores_and_provenance, test_retr_02_lexical_only_when_no_encoder_and_says_so, test_retr_02_project_scope_filters_results |
+| `T-RETR-02` | PASS (5/5 tests) | test_retr_02_hits_have_ids_scores_and_provenance, test_retr_02_lexical_only_when_no_encoder_and_says_so, test_retr_02_project_scope_filters_results, test_retr_02_explicit_lexical_and_dense_strategies … |
 | `T-RETR-03` | PASS (3/3 tests) | test_retr_03_source_change_is_searchable_immediately, test_retr_03_rebuild_removes_stale_documents, test_retr_03_embeddings_recomputed_only_for_changed_text |
-| `T-RETR-04` | PASS (2/2 tests) | test_retr_04_encoder_requests_cpu_device, test_retr_04_model_load_failure_degrades_to_lexical_and_reports_it |
+| `T-RETR-04` | PASS (3/3 tests) | test_retr_04_encoder_requests_cpu_device, test_retr_04_model_load_failure_degrades_to_lexical_and_reports_it, test_retr_04_encoder_prefers_local_cache_then_falls_back_to_hub |
 | `T-TXN-01` | PASS (1/1 tests) | test_txn_01_event_failure_rolls_back_and_is_not_success |
 | `T-TXN-02` | PASS (2/2 tests) | test_txn_02_writer_lock_blocks_concurrent_evidence_change, test_txn_02_busy_verification_returns_retryable_error_without_event |

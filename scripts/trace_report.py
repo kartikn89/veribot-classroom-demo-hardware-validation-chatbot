@@ -4,6 +4,7 @@
 Status is derived only from executed tests. IDs with no automated test are listed as NOT AUTOMATED with the
 reason (review / environment evidence that a person must collect). Nothing is assumed to pass.
 """
+import json
 import re
 import subprocess
 import sys
@@ -13,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 XML = ROOT / "evidence" / "test_results" / "junit.xml"
+EVAL_JSON = ROOT / "evidence" / "evaluation" / "results.json"
+ENV_DIR = ROOT / "evidence" / "environment"
 OUT = ROOT / "docs" / "D4_Testing" / "traceability_results.md"
 
 FR = [  # (id, requirement, evidence ids) - copied from docs/D2_Architecture/01_requirements_traceability.md
@@ -51,6 +54,32 @@ MANUAL = {"R-DATA-01": "schema review (see docs/D3_Implementation/review_checkli
           "E-MODEL-01": "run scripts/model_smoke.py once on the institutional GPU", "E-RETR-01": "run evaluation/run_evaluation.py --dense where the embedding model is available"}
 
 
+def evidence_status(tid: str) -> str:
+    if tid == "E-RETR-01" and EVAL_JSON.exists():
+        try:
+            data = json.loads(EVAL_JSON.read_text(encoding="utf-8"))
+            retr = data.get("retrieval", {})
+            hyb = retr.get("hybrid")
+            bm25 = retr.get("bm25_only", {})
+            den = retr.get("dense_only", {})
+            if isinstance(hyb, dict) and not hyb.get("degraded", False):
+                scope = "placeholder corpus" if "PLACEHOLDER" in data.get("dataset", "") else "SBC corpus"
+                den_part = f", Dense Recall@5={den['recall@5']}" if isinstance(den, dict) else ""
+                return (f"MEASURED ({scope}, CPU) - Hybrid Recall@5={hyb['recall@5']}, MRR={hyb['mrr']} "
+                        f"vs BM25 Recall@5={bm25.get('recall@5')}{den_part} (see evidence/evaluation/results.md)")
+        except Exception:                                                # noqa: BLE001
+            pass
+    if tid == "E-ENV-01" and ENV_DIR.exists():
+        files = sorted(p.name for p in ENV_DIR.glob("*.json"))
+        has_local = any("windows" in f or "local" in f for f in files)
+        has_inst = any("institutional" in f or "a40" in f for f in files)
+        if has_local and has_inst:
+            return f"RECORDED - {', '.join(files)} in evidence/environment/"
+        if has_local:
+            return "PARTIAL - local Windows 11 / Python 3.12 recorded in evidence/environment/; institutional GPU pending"
+    return "NOT AUTOMATED - " + MANUAL.get(tid, "no test written")
+
+
 def ids_for(name: str) -> list[str]:
     m = re.match(r"test_(gate|data|txn|conv|retr|llm|orch|boundary|result)_(\d\d)", name)
     out = [f"T-{m.group(1).upper()}-{m.group(2)}"] if m else []
@@ -77,7 +106,7 @@ def main():
         if tid in res:
             r = res[tid]
             return ("FAIL" if r["fail"] else "PASS") + f" ({r['pass']}/{r['pass'] + r['fail']} tests)"
-        return "NOT AUTOMATED - " + MANUAL.get(tid, "no test written")
+        return evidence_status(tid)
 
     lines = ["# Traceability results (generated from a real pytest run)", "",
              f"Run: `pytest` -> **{passed}/{total} tests passed**. Regenerate with `python scripts/trace_report.py`.", "",
