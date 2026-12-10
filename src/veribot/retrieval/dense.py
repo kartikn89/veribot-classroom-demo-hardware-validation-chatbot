@@ -37,15 +37,22 @@ class SentenceTransformerEncoder:
         if self._model is None:
             try:
                 from sentence_transformers import SentenceTransformer
-                try:
-                    self._model = SentenceTransformer(self.model_id, device="cpu", local_files_only=True)
-                except TypeError:
-                    # Minimal test doubles that do not accept local_files_only
-                    self._model = SentenceTransformer(self.model_id, device="cpu")
-                except Exception:                                              # noqa: BLE001
+                if not _accepts_local_files_only(SentenceTransformer):
+                    # Constructor without the keyword (old library / minimal test double): cannot
+                    # force a cache-only load, so honour local_only by refusing rather than downloading.
                     if self.local_only:
-                        raise
+                        raise DenseUnavailable(f"embedding model '{self.model_id}': cache-only load "
+                                               "not supported by this sentence-transformers version")
                     self._model = SentenceTransformer(self.model_id, device="cpu")   # never the GPU
+                else:
+                    try:
+                        self._model = SentenceTransformer(self.model_id, device="cpu", local_files_only=True)
+                    except Exception:                                          # noqa: BLE001
+                        if self.local_only:
+                            raise
+                        self._model = SentenceTransformer(self.model_id, device="cpu")   # never the GPU
+            except DenseUnavailable:
+                raise
             except Exception as exc:                                              # noqa: BLE001
                 raise DenseUnavailable(f"embedding model '{self.model_id}' could not be loaded "
                                        f"({type(exc).__name__})") from exc
@@ -56,6 +63,16 @@ class SentenceTransformerEncoder:
         vecs = model.encode(list(texts), convert_to_numpy=True, normalize_embeddings=True,
                             show_progress_bar=False)
         return np.asarray(vecs, dtype=np.float32)
+
+
+def _accepts_local_files_only(cls) -> bool:
+    """True if the constructor takes `local_files_only` (explicitly or via **kwargs)."""
+    import inspect
+    try:
+        params = inspect.signature(cls).parameters
+    except (TypeError, ValueError):
+        return False
+    return "local_files_only" in params or any(p.kind is p.VAR_KEYWORD for p in params.values())
 
 
 def to_blob(vec: np.ndarray) -> bytes:

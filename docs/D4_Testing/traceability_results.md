@@ -1,6 +1,6 @@
 # Traceability results (generated from a real pytest run)
 
-Run: `pytest` -> **125/125 tests passed**. Regenerate with `python scripts/trace_report.py`.
+Run: `pytest` -> **126/126 tests passed**. Regenerate with `python scripts/trace_report.py`.
 
 Statuses come only from executed tests. `NOT AUTOMATED` rows still need the review or environment evidence named.
 
@@ -42,8 +42,8 @@ Statuses come only from executed tests. `NOT AUTOMATED` rows still need the revi
 | NFR-03 | FTS5/BM25 + Sentence Transformers + RRF | `T-RETR-01` | PASS (3/3 tests) |
 |  |  | `T-RETR-02` | PASS (5/5 tests) |
 |  |  | `T-RETR-03` | PASS (3/3 tests) |
-|  |  | `T-RETR-04` | PASS (3/3 tests) |
-|  |  | `E-RETR-01` | MEASURED (placeholder corpus, CPU) - Hybrid Recall@5=0.944, MRR=0.861 vs BM25 Recall@5=0.694, Dense Recall@5=0.944 (see evidence/evaluation/results.md) |
+|  |  | `T-RETR-04` | PASS (4/4 tests) |
+|  |  | `E-RETR-01` | MEASURED (placeholder corpus, CPU; pre-registered Q01-Q10) - R@5/MRR Hybrid 1.0/0.9, Dense 1.0/0.9, BM25 0.95/0.85. Hybrid vs Dense not distinguishable; see evidence/evaluation/results.md |
 | NFR-04 | Custom orchestration, no LangChain/LangGraph | `R-ARCH-01` | PASS (6/6 tests) |
 |  |  | `R-DEP-01` | PASS (2/2 tests) |
 | NFR-05 | Transaction-safe writes (BEGIN IMMEDIATE) | `T-TXN-01` | PASS (1/1 tests) |
@@ -52,7 +52,7 @@ Statuses come only from executed tests. `NOT AUTOMATED` rows still need the revi
 | NFR-06 | Institutional stack preserved | `R-DEP-01` | PASS (2/2 tests) |
 |  |  | `E-ENV-01` | PARTIAL - local Windows 11 / Python 3.12 recorded in evidence/environment/; institutional GPU pending |
 |  |  | `E-MODEL-01` | NOT AUTOMATED - run scripts/model_smoke.py once on the institutional GPU |
-| NFR-07 | GPU budget; CPU embeddings | `T-RETR-04` | PASS (3/3 tests) |
+| NFR-07 | GPU budget; CPU embeddings | `T-RETR-04` | PASS (4/4 tests) |
 |  |  | `E-ENV-01` | PARTIAL - local Windows 11 / Python 3.12 recorded in evidence/environment/; institutional GPU pending |
 | NFR-08 | GitHub history preserved | `R-REPO-01` | NOT AUTOMATED - inspect GitHub history by hand |
 | NFR-09 | Local Windows 11 / Python version recorded | `E-ENV-01` | PARTIAL - local Windows 11 / Python 3.12 recorded in evidence/environment/; institutional GPU pending |
@@ -91,6 +91,6 @@ Statuses come only from executed tests. `NOT AUTOMATED` rows still need the revi
 | `T-RETR-01` | PASS (3/3 tests) | test_retr_01_rrf_formula_k60, test_retr_01_tie_break_is_stable_source_id_order, test_retr_01_duplicates_within_a_list_count_once |
 | `T-RETR-02` | PASS (5/5 tests) | test_retr_02_hits_have_ids_scores_and_provenance, test_retr_02_lexical_only_when_no_encoder_and_says_so, test_retr_02_project_scope_filters_results, test_retr_02_explicit_lexical_and_dense_strategies … |
 | `T-RETR-03` | PASS (3/3 tests) | test_retr_03_source_change_is_searchable_immediately, test_retr_03_rebuild_removes_stale_documents, test_retr_03_embeddings_recomputed_only_for_changed_text |
-| `T-RETR-04` | PASS (3/3 tests) | test_retr_04_encoder_requests_cpu_device, test_retr_04_model_load_failure_degrades_to_lexical_and_reports_it, test_retr_04_encoder_prefers_local_cache_then_falls_back_to_hub |
+| `T-RETR-04` | PASS (4/4 tests) | test_retr_04_encoder_requests_cpu_device, test_retr_04_model_load_failure_degrades_to_lexical_and_reports_it, test_retr_04_encoder_prefers_local_cache_then_falls_back_to_hub, test_retr_04_local_only_never_downloads_when_constructor_lacks_cache_flag |
 | `T-TXN-01` | PASS (1/1 tests) | test_txn_01_event_failure_rolls_back_and_is_not_success |
 | `T-TXN-02` | PASS (2/2 tests) | test_txn_02_writer_lock_blocks_concurrent_evidence_change, test_txn_02_busy_verification_returns_retryable_error_without_event |

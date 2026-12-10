@@ -1,10 +1,10 @@
 {
-  "dataset": "PLACEHOLDER boards (17 records; not the real SBC data)",
+  "dataset": "PLACEHOLDER boards (not the real SBC data)",
   "interpreter": "rule-based stand-in (NOT Qwen)",
   "conversation": {
     "n": 20,
     "kind_accuracy": 1.0,
-    "median_latency_ms": 24.01,
+    "median_latency_ms": 18.93,
     "failures": []
   },
   "multi_turn": {
@@ -93,7 +93,7 @@
       "precision@5": 0.211,
       "precision@returned": 0.469,
       "mrr": 0.639,
-      "median_latency_ms": 56.05,
+      "median_latency_ms": 12.48,
       "by_category": {
         "identifier": {
           "n": 3,
@@ -119,9 +119,235 @@
           "precision@returned": 0.0,
           "mrr": 0.0
         }
-      }
+      },
+      "by_subset": {
+        "pre_registered_Q01_Q10": {
+          "n": 10,
+          "recall@5": 0.95,
+          "hit_rate@5": 1.0,
+          "precision@5": 0.32,
+          "precision@returned": 0.783,
+          "mrr": 0.85
+        },
+        "Q01_Q15": {
+          "n": 15,
+          "recall@5": 0.633,
+          "hit_rate@5": 0.667,
+          "precision@5": 0.213,
+          "precision@returned": 0.522,
+          "mrr": 0.567
+        },
+        "all": {
+          "n": 18,
+          "recall@5": 0.694,
+          "hit_rate@5": 0.722,
+          "precision@5": 0.211,
+          "precision@returned": 0.469,
+          "mrr": 0.639
+        }
+      },
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q02",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.5,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q03",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.6,
+          "precision@returned": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.3333333333333333,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q10",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "empty",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "precision@5": 0.0,
+          "precision@returned": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "Q12",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "empty",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "precision@5": 0.0,
+          "precision@returned": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "Q13",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "empty",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "precision@5": 0.0,
+          "precision@returned": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "Q14",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "empty",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "precision@5": 0.0,
+          "precision@returned": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "Q15",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "empty",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "precision@5": 0.0,
+          "precision@returned": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "Q16",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q18",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "lexical-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        }
+      ]
     },
-    "encoder_cold_load_ms": 39042.56,
+    "encoder_cold_load_ms": 28839.0,
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
     "embedding_device": "cpu",
     "dense_only": {
@@ -136,7 +362,7 @@
       "precision@5": 0.311,
       "precision@returned": 0.311,
       "mrr": 0.833,
-      "median_latency_ms": 75.03,
+      "median_latency_ms": 46.74,
       "by_category": {
         "identifier": {
           "n": 3,
@@ -163,7 +389,233 @@
           "mrr": 0.8
         }
       },
-      "index_embed_ms": 163.65
+      "by_subset": {
+        "pre_registered_Q01_Q10": {
+          "n": 10,
+          "recall@5": 1.0,
+          "hit_rate@5": 1.0,
+          "precision@5": 0.34,
+          "precision@returned": 0.34,
+          "mrr": 0.9
+        },
+        "Q01_Q15": {
+          "n": 15,
+          "recall@5": 0.933,
+          "hit_rate@5": 0.933,
+          "precision@5": 0.333,
+          "precision@returned": 0.333,
+          "mrr": 0.867
+        },
+        "all": {
+          "n": 18,
+          "recall@5": 0.944,
+          "hit_rate@5": 0.944,
+          "precision@5": 0.311,
+          "precision@returned": 0.311,
+          "mrr": 0.833
+        }
+      },
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q02",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.6,
+          "precision@returned": 0.6,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q10",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "precision@5": 0.0,
+          "precision@returned": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "Q16",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q18",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 0.5
+        }
+      ],
+      "index_embed_ms": 184.19
     },
     "hybrid": {
       "strategy": "hybrid",
@@ -178,7 +630,7 @@
       "precision@5": 0.311,
       "precision@returned": 0.311,
       "mrr": 0.861,
-      "median_latency_ms": 66.27,
+      "median_latency_ms": 59.63,
       "by_category": {
         "identifier": {
           "n": 3,
@@ -205,7 +657,233 @@
           "mrr": 0.8
         }
       },
-      "index_embed_ms": 154.72
+      "by_subset": {
+        "pre_registered_Q01_Q10": {
+          "n": 10,
+          "recall@5": 1.0,
+          "hit_rate@5": 1.0,
+          "precision@5": 0.34,
+          "precision@returned": 0.34,
+          "mrr": 0.9
+        },
+        "Q01_Q15": {
+          "n": 15,
+          "recall@5": 0.933,
+          "hit_rate@5": 0.933,
+          "precision@5": 0.333,
+          "precision@returned": 0.333,
+          "mrr": 0.867
+        },
+        "all": {
+          "n": 18,
+          "recall@5": 0.944,
+          "hit_rate@5": 0.944,
+          "precision@5": 0.311,
+          "precision@returned": 0.311,
+          "mrr": 0.861
+        }
+      },
+      "per_query": [
+        {
+          "id": "Q01",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q02",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.6,
+          "precision@returned": 0.6,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q10",
+          "category": "lexical",
+          "labelled_when": "before-any-run",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.4,
+          "precision@returned": 0.4,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "semantic",
+          "labelled_when": "after-10-query-results",
+          "mode": "dense-only",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "precision@5": 0.0,
+          "precision@returned": 0.0,
+          "mrr": 0.0
+        },
+        {
+          "id": "Q16",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        },
+        {
+          "id": "Q17",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 0.5
+        },
+        {
+          "id": "Q18",
+          "category": "identifier",
+          "labelled_when": "after-hybrid-dense-tie",
+          "mode": "hybrid",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "precision@5": 0.2,
+          "precision@returned": 0.2,
+          "mrr": 1.0
+        }
+      ],
+      "index_embed_ms": 93.7
     }
   }
 }

@@ -64,6 +64,13 @@ def evidence_status(tid: str) -> str:
             den = retr.get("dense_only", {})
             if isinstance(hyb, dict) and not hyb.get("degraded", False):
                 scope = "placeholder corpus" if "PLACEHOLDER" in data.get("dataset", "") else "SBC corpus"
+                pre = {k: retr[k]["by_subset"]["pre_registered_Q01_Q10"] for k in ("bm25_only", "dense_only", "hybrid")
+                       if isinstance(retr.get(k), dict) and "by_subset" in retr[k]}
+                if len(pre) == 3:
+                    return (f"MEASURED ({scope}, CPU; pre-registered Q01-Q10) - R@5/MRR Hybrid "
+                            f"{pre['hybrid']['recall@5']}/{pre['hybrid']['mrr']}, Dense {pre['dense_only']['recall@5']}/"
+                            f"{pre['dense_only']['mrr']}, BM25 {pre['bm25_only']['recall@5']}/{pre['bm25_only']['mrr']}. "
+                            "Hybrid vs Dense not distinguishable; see evidence/evaluation/results.md")
                 den_part = f", Dense Recall@5={den['recall@5']}" if isinstance(den, dict) else ""
                 return (f"MEASURED ({scope}, CPU) - Hybrid Recall@5={hyb['recall@5']}, MRR={hyb['mrr']} "
                         f"vs BM25 Recall@5={bm25.get('recall@5')}{den_part} (see evidence/evaluation/results.md)")

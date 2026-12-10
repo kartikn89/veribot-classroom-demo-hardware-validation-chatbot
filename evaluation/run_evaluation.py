@@ -107,6 +107,7 @@ def retrieval_eval(use_dense: bool):
             per_query.append({
                 "id": q["id"],
                 "category": q.get("category", "lexical"),
+                "labelled_when": q.get("labelled_when", "before-any-run"),
                 "mode": res.mode,
                 "recall@5": len(hit) / len(rel),
                 "hit@5": 1.0 if hit else 0.0,
@@ -117,6 +118,15 @@ def retrieval_eval(use_dense: bool):
         agg = _aggregate_metrics(per_query)
         cats = sorted({q["category"] for q in per_query})
         by_cat = {cat: _aggregate_metrics([q for q in per_query if q["category"] == cat]) for cat in cats}
+        # Subsets by labelling time: only "pre-registered" (labelled before any retriever ran) is free of
+        # post-hoc query selection. The cumulative subsets show how the picture changed as queries were added.
+        subsets = {
+            "pre_registered_Q01_Q10": _aggregate_metrics(
+                [q for q in per_query if q["labelled_when"] == "before-any-run"]),
+            "Q01_Q15": _aggregate_metrics(
+                [q for q in per_query if q["labelled_when"] != "after-hybrid-dense-tie"]),
+            "all": agg,
+        }
         summary = {
             "strategy": strategy,
             "modes": sorted(modes),
@@ -124,12 +134,17 @@ def retrieval_eval(use_dense: bool):
             **agg,
             "median_latency_ms": round(statistics.median(lat), 2),
             "by_category": by_cat,
+            "by_subset": subsets,
+            "per_query": per_query,
         }
         if index_embed_ms is not None:
             summary["index_embed_ms"] = index_embed_ms
         return summary
 
-    out: dict = {"n_queries": len(qs), "corpus_documents": 17, "bm25_only": run(None, "lexical")}
+    s, _, _ = fresh(None)
+    with s.db.read() as uow:
+        n_docs = len(uow.search.all_docs())
+    out: dict = {"n_queries": len(qs), "corpus_documents": n_docs, "bm25_only": run(None, "lexical")}
     if use_dense:
         enc = SentenceTransformerEncoder()
         t_load = time.perf_counter()
@@ -161,11 +176,25 @@ def _fmt_retr_row(label: str, d) -> str:
             f"{d['median_latency_ms']} ms{idx} |")
 
 
+def _subset_table(r) -> list[str]:
+    rows = ["| Strategy | Q01-Q10 pre-registered (R@5 / MRR) | Q01-Q15 (R@5 / MRR) | All 18 (R@5 / MRR) |",
+            "|---|---|---|---|"]
+    for label, key in (("BM25-only", "bm25_only"), ("Dense-only", "dense_only"), ("Hybrid RRF", "hybrid")):
+        d = r[key]
+        if isinstance(d, str):
+            rows.append(f"| {label} | not measured | not measured | not measured |")
+            continue
+        cells = [f"{d['by_subset'][k]['recall@5']:.3f} / {d['by_subset'][k]['mrr']:.3f}"
+                 for k in ("pre_registered_Q01_Q10", "Q01_Q15", "all")]
+        rows.append(f"| {label} | " + " | ".join(cells) + " |")
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dense", action="store_true")
     a = ap.parse_args()
-    result = {"dataset": "PLACEHOLDER boards (17 records; not the real SBC data)",
+    result = {"dataset": "PLACEHOLDER boards (not the real SBC data)",
               "interpreter": "rule-based stand-in (NOT Qwen)",
               "conversation": conversation_eval(), "multi_turn": multi_turn_eval(),
               "retrieval": retrieval_eval(a.dense)}
@@ -197,6 +226,24 @@ def main():
         _fmt_retr_row("BM25-only (FTS5)", r["bm25_only"]),
         _fmt_retr_row("Dense-only (CPU MiniLM)", r["dense_only"]),
         _fmt_retr_row("Hybrid (BM25 + Dense + RRF)", r["hybrid"]),
+        "",
+    ]
+    md += [
+        "### Results by when the queries were labelled",
+        "",
+        *_subset_table(r),
+        "",
+        "**Read this before quoting the numbers above.** Q01-Q10 were labelled before any retriever was run. "
+        "Q11-Q15 (semantic paraphrases) were added after seeing the 10-query results, and Q16-Q18 (exact record "
+        "IDs) were added after Hybrid and Dense-only tied on Q01-Q15. Only the Q01-Q10 column is free of "
+        "post-hoc query selection. On a 17-record placeholder corpus, a one-query rank change moves MRR by "
+        "~0.03, so Hybrid vs Dense-only differences of that size are not meaningful.",
+        "",
+        "**Metric definitions.** Recall@5 = relevant records in the top 5 / all relevant records. "
+        "Precision@5 = relevant records in the top 5 / 5 (fixed denominator). Earlier versions of this "
+        "harness divided by the number of results returned, which favoured BM25 (it often returns only 1-2 rows); "
+        "that value is still reported as `precision@returned` in results.json. Old and new Precision@5 values "
+        "are therefore not comparable. MRR = mean of 1/rank of the first relevant record (0 if none in top 5).",
         "",
     ]
     if "hybrid_note" in r:

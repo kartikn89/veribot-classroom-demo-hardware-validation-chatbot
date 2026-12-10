@@ -212,3 +212,19 @@ def test_retr_04_encoder_prefers_local_cache_then_falls_back_to_hub(monkeypatch)
         ("sentence-transformers/all-MiniLM-L6-v2", "cpu", True),
         ("sentence-transformers/all-MiniLM-L6-v2", "cpu", False),
     ]
+
+
+def test_retr_04_local_only_never_downloads_when_constructor_lacks_cache_flag(monkeypatch):
+    calls = []
+
+    class OldST:                                   # no local_files_only parameter at all
+        def __init__(self, model_id, device=None):
+            calls.append((model_id, device))
+
+        def encode(self, texts, **kw):
+            return np.ones((len(texts), 2), dtype=np.float32)
+
+    monkeypatch.setitem(sys.modules, "sentence_transformers", types.SimpleNamespace(SentenceTransformer=OldST))
+    with pytest.raises(DenseUnavailable, match="cache-only"):
+        SentenceTransformerEncoder("m", local_only=True).encode(["x"])
+    assert calls == []                             # refused without constructing (i.e. without downloading)

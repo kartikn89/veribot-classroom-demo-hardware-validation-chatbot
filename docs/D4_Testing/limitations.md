@@ -2,7 +2,7 @@
 
 1. **Real data missing.** Raj's SBC requirements and Karthik's verification matrix were not available; the demo uses clearly labelled placeholder boards. No quantitative acceptance metric is encoded yet.
 2. **Qwen never run by this build.** The adapter is written for the pinned Transformers stack but untested on the A40; response quality, JSON validity rate and latency of Qwen2.5-3B are unknown (E-MODEL-01).
-3. **Hybrid retrieval measured only on the small placeholder corpus (`E-RETR-01`).** CPU `sentence-transformers/all-MiniLM-L6-v2` + FTS5/BM25 + RRF(`k=60`) was benchmarked across 18 queries (Recall@5 `0.944`, MRR `0.861` vs BM25-only `0.694` / `0.639` and Dense-only `0.944` / `0.833`), but only over 17 short placeholder records; re-run `evaluation/run_evaluation.py --dense` once the real SBC dataset is imported.
+3. **Retrieval quality measured only on a tiny placeholder corpus, partly with post-hoc queries (`E-RETR-01`).** 17 records, 18 queries; Q11-Q18 were written after earlier results were seen. On the 10 pre-registered queries Hybrid and Dense-only tie (Recall@5 1.000, MRR 0.900) and BM25-only reaches 0.950 / 0.850. The value of RRF over dense-only retrieval is therefore unproven. Re-run `evaluation/run_evaluation.py --dense` with queries labelled in advance from the real SBC requirements.
 4. **Stand-in interpreter is regex-based** and was authored together with its evaluation prompts; its accuracy says nothing about Qwen or about unseen phrasing.
 5. **Defect scope is project-wide** (design finding D-DEFECT-SCOPE): an open MAJOR defect blocks every revision.
 6. **No authentication or roles.** Anyone using the app can confirm; the audit "actor" is a session ID.
