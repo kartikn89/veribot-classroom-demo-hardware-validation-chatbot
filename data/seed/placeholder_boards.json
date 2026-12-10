@@ -1,0 +1,307 @@
+{
+ "_comment": "PLACEHOLDER data - not a real specification.",
+ "datasets": [
+  {
+   "project": {
+    "project_id": "prj_alpha",
+    "name": "Alpha Board",
+    "description": "PLACEHOLDER project (no real specification). Replace with the group's SBC requirements and verification matrix - see docs/D1_Requirements/README.md."
+   },
+   "revisions": [
+    {
+     "revision_id": "rev_alpha_a",
+     "label": "A",
+     "description": "First placeholder revision."
+    },
+    {
+     "revision_id": "rev_alpha_b",
+     "label": "B",
+     "description": "Second placeholder revision."
+    }
+   ],
+   "requirements": [
+    {
+     "requirement_id": "req_alpha_1",
+     "key": "ALPHA-REQ-01",
+     "title": "Boot to operating system",
+     "description": "Placeholder requirement text."
+    },
+    {
+     "requirement_id": "req_alpha_2",
+     "key": "ALPHA-REQ-02",
+     "title": "Power rail sequencing",
+     "description": "Placeholder requirement text."
+    },
+    {
+     "requirement_id": "req_alpha_3",
+     "key": "ALPHA-REQ-03",
+     "title": "Thermal operating range",
+     "description": "Placeholder requirement text."
+    },
+    {
+     "requirement_id": "req_alpha_4",
+     "key": "ALPHA-REQ-04",
+     "title": "Serial console output",
+     "description": "Placeholder requirement text."
+    }
+   ],
+   "tests": [
+    {
+     "test_case_id": "tc_alpha_1",
+     "key": "ALPHA-TC-01",
+     "title": "Cold boot",
+     "description": "Placeholder procedure."
+    },
+    {
+     "test_case_id": "tc_alpha_2",
+     "key": "ALPHA-TC-02",
+     "title": "Power rail sequence capture",
+     "description": "Placeholder procedure."
+    },
+    {
+     "test_case_id": "tc_alpha_3",
+     "key": "ALPHA-TC-03",
+     "title": "Thermal-cycle low temperature",
+     "description": "Placeholder procedure."
+    },
+    {
+     "test_case_id": "tc_alpha_4",
+     "key": "ALPHA-TC-04",
+     "title": "Thermal-cycle high temperature",
+     "description": "Placeholder procedure."
+    },
+    {
+     "test_case_id": "tc_alpha_5",
+     "key": "ALPHA-TC-05",
+     "title": "Console loopback",
+     "description": "Placeholder procedure."
+    },
+    {
+     "test_case_id": "tc_alpha_6",
+     "key": "ALPHA-TC-06",
+     "title": "Soak test (optional)",
+     "description": "Placeholder procedure."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "req_alpha_1",
+     "test_case_id": "tc_alpha_1",
+     "mandatory": true
+    },
+    {
+     "requirement_id": "req_alpha_2",
+     "test_case_id": "tc_alpha_2",
+     "mandatory": true
+    },
+    {
+     "requirement_id": "req_alpha_3",
+     "test_case_id": "tc_alpha_3",
+     "mandatory": true
+    },
+    {
+     "requirement_id": "req_alpha_3",
+     "test_case_id": "tc_alpha_4",
+     "mandatory": true
+    },
+    {
+     "requirement_id": "req_alpha_4",
+     "test_case_id": "tc_alpha_5",
+     "mandatory": true
+    },
+    {
+     "requirement_id": "req_alpha_1",
+     "test_case_id": "tc_alpha_6",
+     "mandatory": false
+    }
+   ],
+   "runs": [
+    {
+     "test_run_id": "run_alpha_001",
+     "revision_id": "rev_alpha_a",
+     "test_case_id": "tc_alpha_1",
+     "result": "PASS",
+     "executed_at": "2026-10-01T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_002",
+     "revision_id": "rev_alpha_a",
+     "test_case_id": "tc_alpha_2",
+     "result": "PASS",
+     "executed_at": "2026-10-02T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_003",
+     "revision_id": "rev_alpha_a",
+     "test_case_id": "tc_alpha_3",
+     "result": "PASS",
+     "executed_at": "2026-10-03T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_004",
+     "revision_id": "rev_alpha_a",
+     "test_case_id": "tc_alpha_4",
+     "result": "PASS",
+     "executed_at": "2026-10-04T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_005",
+     "revision_id": "rev_alpha_a",
+     "test_case_id": "tc_alpha_5",
+     "result": "PASS",
+     "executed_at": "2026-10-05T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_006",
+     "revision_id": "rev_alpha_b",
+     "test_case_id": "tc_alpha_1",
+     "result": "PASS",
+     "executed_at": "2026-11-01T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_007",
+     "revision_id": "rev_alpha_b",
+     "test_case_id": "tc_alpha_2",
+     "result": "BLOCKED",
+     "executed_at": "2026-11-01T10:00:00Z",
+     "summary": "Placeholder: equipment unavailable.",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_008",
+     "revision_id": "rev_alpha_b",
+     "test_case_id": "tc_alpha_3",
+     "result": "PASS",
+     "executed_at": "2026-11-02T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_009",
+     "revision_id": "rev_alpha_b",
+     "test_case_id": "tc_alpha_4",
+     "result": "FAIL",
+     "executed_at": "2026-11-02T10:00:00Z",
+     "summary": "Placeholder failure.",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    },
+    {
+     "test_run_id": "run_alpha_010",
+     "revision_id": "rev_alpha_b",
+     "test_case_id": "tc_alpha_4",
+     "result": "PASS",
+     "executed_at": "2026-11-03T10:00:00Z",
+     "summary": "Placeholder retest.",
+     "evidence_ref": "",
+     "valid": false,
+     "invalid_reason": "Wrong chamber profile loaded."
+    }
+   ],
+   "defects": [
+    {
+     "defect_id": "def_alpha_1",
+     "key": "ALPHA-DEF-01",
+     "title": "Placeholder major defect",
+     "description": "Placeholder.",
+     "severity": "MAJOR",
+     "status": "OPEN",
+     "requirement_ids": [
+      "req_alpha_3"
+     ]
+    },
+    {
+     "defect_id": "def_alpha_2",
+     "key": "ALPHA-DEF-02",
+     "title": "Placeholder minor defect",
+     "description": "Placeholder.",
+     "severity": "MINOR",
+     "status": "OPEN",
+     "requirement_ids": [
+      "req_alpha_1"
+     ]
+    }
+   ]
+  },
+  {
+   "project": {
+    "project_id": "prj_beta",
+    "name": "Beta Board",
+    "description": "PLACEHOLDER clean project used to demonstrate a successful verification."
+   },
+   "revisions": [
+    {
+     "revision_id": "rev_beta_a",
+     "label": "A",
+     "description": "Placeholder."
+    }
+   ],
+   "requirements": [
+    {
+     "requirement_id": "req_beta_1",
+     "key": "BETA-REQ-01",
+     "title": "Boot to operating system",
+     "description": "Placeholder."
+    }
+   ],
+   "tests": [
+    {
+     "test_case_id": "tc_beta_1",
+     "key": "BETA-TC-01",
+     "title": "Cold boot",
+     "description": "Placeholder."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "req_beta_1",
+     "test_case_id": "tc_beta_1",
+     "mandatory": true
+    }
+   ],
+   "runs": [
+    {
+     "test_run_id": "run_beta_001",
+     "revision_id": "rev_beta_a",
+     "test_case_id": "tc_beta_1",
+     "result": "PASS",
+     "executed_at": "2026-11-05T09:00:00Z",
+     "summary": "",
+     "evidence_ref": "",
+     "valid": true,
+     "invalid_reason": ""
+    }
+   ],
+   "defects": []
+  }
+ ]
+}

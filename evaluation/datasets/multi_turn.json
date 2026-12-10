@@ -1,0 +1,83 @@
+{
+ "description": "Multi-turn scripts on the PLACEHOLDER dataset (fresh database per script).",
+ "scripts": [
+  {
+   "id": "M01",
+   "description": "ambiguous test name then choice then confirm",
+   "turns": [
+    {
+     "say": "record the thermal-cycle test as passed on rev B in alpha board",
+     "kind": "CLARIFICATION"
+    },
+    {
+     "say": "2",
+     "kind": "PENDING_CONFIRMATION"
+    },
+    {
+     "say": "confirm",
+     "kind": "SUCCESS"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "description": "ambiguous revision across projects",
+   "turns": [
+    {
+     "say": "is rev A verified?",
+     "kind": "CLARIFICATION"
+    },
+    {
+     "say": "2",
+     "kind": "SUCCESS"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "description": "focus carries to follow-up",
+   "turns": [
+    {
+     "say": "show runs for rev B in alpha board",
+     "kind": "SUCCESS"
+    },
+    {
+     "say": "is it verified?",
+     "kind": "BLOCKED"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "description": "cancel leaves nothing written",
+   "turns": [
+    {
+     "say": "record ALPHA-TC-05 as passed on rev B in alpha board",
+     "kind": "PENDING_CONFIRMATION"
+    },
+    {
+     "say": "cancel",
+     "kind": "SUCCESS"
+    },
+    {
+     "say": "confirm",
+     "kind": "REJECTED"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "description": "verify then confirm records one event",
+   "turns": [
+    {
+     "say": "verify rev A in beta board",
+     "kind": "PENDING_CONFIRMATION"
+    },
+    {
+     "say": "yes",
+     "kind": "SUCCESS"
+    }
+   ]
+  }
+ ]
+}

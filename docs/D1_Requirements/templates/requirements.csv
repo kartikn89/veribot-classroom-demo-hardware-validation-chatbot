@@ -1,0 +1,2 @@
+key,title,description,acceptance_criteria,metric,target,unit,source
+REQ-EXAMPLE-01,Example requirement title,One-sentence requirement text.,How a pass is judged,boot_time,<=30,s,Raj requirements doc section X

@@ -1,0 +1,20 @@
+{
+  "label": "build-sandbox",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "packages": {
+    "streamlit": "1.68.0",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.27.0",
+    "accelerate": "NOT IMPORTABLE (ModuleNotFoundError)",
+    "huggingface_hub": "2.6.0",
+    "safetensors": "0.8.0",
+    "sentence_transformers": "6.3.0",
+    "numpy": "2.5.3",
+    "pytest": "9.1.1"
+  },
+  "cuda_available": false,
+  "cuda_build": "13.2",
+  "sqlite_fts5": true,
+  "sqlite_version": "3.53.1"
+}

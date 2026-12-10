@@ -1,0 +1,82 @@
+{
+ "description": "Labelled retrieval queries over the PLACEHOLDER corpus (tiny; for harness validation only). Labels were written before running any retriever.",
+ "queries": [
+  {
+   "id": "Q01",
+   "query": "boot",
+   "relevant": [
+    "ALPHA-REQ-01",
+    "ALPHA-TC-01"
+   ]
+  },
+  {
+   "id": "Q02",
+   "query": "cold start",
+   "relevant": [
+    "ALPHA-TC-01"
+   ]
+  },
+  {
+   "id": "Q03",
+   "query": "power sequencing",
+   "relevant": [
+    "ALPHA-REQ-02",
+    "ALPHA-TC-02"
+   ]
+  },
+  {
+   "id": "Q04",
+   "query": "thermal",
+   "relevant": [
+    "ALPHA-REQ-03",
+    "ALPHA-TC-03",
+    "ALPHA-TC-04"
+   ]
+  },
+  {
+   "id": "Q05",
+   "query": "temperature cycling",
+   "relevant": [
+    "ALPHA-TC-03",
+    "ALPHA-TC-04"
+   ]
+  },
+  {
+   "id": "Q06",
+   "query": "serial console",
+   "relevant": [
+    "ALPHA-REQ-04",
+    "ALPHA-TC-05"
+   ]
+  },
+  {
+   "id": "Q07",
+   "query": "loopback",
+   "relevant": [
+    "ALPHA-TC-05"
+   ]
+  },
+  {
+   "id": "Q08",
+   "query": "soak",
+   "relevant": [
+    "ALPHA-TC-06"
+   ]
+  },
+  {
+   "id": "Q09",
+   "query": "operating system startup",
+   "relevant": [
+    "ALPHA-REQ-01",
+    "ALPHA-TC-01"
+   ]
+  },
+  {
+   "id": "Q10",
+   "query": "power rail capture",
+   "relevant": [
+    "ALPHA-TC-02"
+   ]
+  }
+ ]
+}

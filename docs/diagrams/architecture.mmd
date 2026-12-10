@@ -1,0 +1,32 @@
+flowchart TD
+    U[User] --> UI[Streamlit conversation and structured UI]
+    UI --> ORCH[Custom orchestrator]
+    ORCH <--> DLG[Session context and pending actions]
+    ORCH --> INT[Intent classifier]
+    ORCH --> ENT[Entity extractor]
+    INT --> LLM[Qwen adapter / Transformers]
+    ENT --> LLM
+    LLM -->|untrusted proposal| VAL[Proposal validator]
+    INT --> VAL
+    ENT --> VAL
+    VAL --> CTX[Context and entity resolver]
+    CTX -->|clarify or validated action| ORCH
+    ORCH --> CONF[Confirmation and idempotency gate]
+    CONF --> EXEC[Allowlisted tool executor]
+    EXEC --> SVC[Deterministic services]
+    SVC --> VP[Verification policy]
+    SVC --> UOW[Repository / unit-of-work]
+    VP --> UOW
+    UOW <--> DB[(SQLite source of truth)]
+    ORCH --> RET[Retrieval coordinator]
+    RET --> SEARCH[Search repository: FTS5/BM25]
+    RET --> DENSE[Sentence Transformer CPU encoder]
+    DENSE --> IDX[SQLite embedding index]
+    SEARCH --> DB
+    IDX --> DB
+    RET --> RRF[Reciprocal Rank Fusion]
+    RRF --> ORCH
+    UOW --> AUD[Audit and execution events]
+    EXEC --> UOW
+    ORCH --> RESP[Outcome-aware response generator]
+    RESP --> UI

@@ -225,14 +225,14 @@ __marimo__/
 # VeriBot-specific local data and generated artifacts
 data/*
 !data/.gitkeep
+# Labelled PLACEHOLDER seed dataset (no real spec/metrics) is source, not a local DB.
+!data/seed/
+!data/seed/**
 *.db
 *.sqlite
 *.sqlite3
 *.sqlite-journal
-evidence/screenshots/*
-!evidence/screenshots/.gitkeep
-evidence/transcripts/*
-!evidence/transcripts/.gitkeep
+# NOTE: evidence/screenshots and evidence/transcripts are submission evidence and MUST be committed.
 
 # Downloaded model weights and caches
 models/

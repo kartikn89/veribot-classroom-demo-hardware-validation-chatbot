@@ -1,0 +1,2 @@
+key,title,description,procedure,expected_result,metric,target,unit
+TC-EXAMPLE-01,Example test title,What the test checks.,Steps to run it,Measured value meets the target,boot_time,<=30,s

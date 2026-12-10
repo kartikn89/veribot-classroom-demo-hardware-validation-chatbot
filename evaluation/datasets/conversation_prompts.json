@@ -1,0 +1,125 @@
+{
+ "description": "Single-turn prompts for the PLACEHOLDER dataset. Written by the authors alongside the rule-based stand-in, so this measures regression, not generalisation. Re-author after the real SBC data is loaded.",
+ "cases": [
+  {
+   "id": "C01",
+   "prompt": "list projects",
+   "intent": "list_projects",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C02",
+   "prompt": "show revisions",
+   "intent": "list_revisions",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C03",
+   "prompt": "what defects are open",
+   "intent": "list_defects",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C04",
+   "prompt": "is rev B verified?",
+   "intent": "show_revision_status",
+   "kind": "BLOCKED"
+  },
+  {
+   "id": "C05",
+   "prompt": "status of revision B",
+   "intent": "show_revision_status",
+   "kind": "BLOCKED"
+  },
+  {
+   "id": "C06",
+   "prompt": "show runs for rev B in alpha board",
+   "intent": "list_runs",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C07",
+   "prompt": "describe ALPHA-REQ-03",
+   "intent": "show_requirement",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C08",
+   "prompt": "show ALPHA-TC-02",
+   "intent": "show_test_case",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C09",
+   "prompt": "which tests cover boot",
+   "intent": "search",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C10",
+   "prompt": "search thermal",
+   "intent": "search",
+   "kind": "SUCCESS"
+  },
+  {
+   "id": "C11",
+   "prompt": "verify rev A in beta board",
+   "intent": "verify_revision",
+   "kind": "PENDING_CONFIRMATION"
+  },
+  {
+   "id": "C12",
+   "prompt": "verify rev B in alpha board",
+   "intent": "verify_revision",
+   "kind": "BLOCKED"
+  },
+  {
+   "id": "C13",
+   "prompt": "record ALPHA-TC-05 as passed on rev B",
+   "intent": "record_run",
+   "kind": "PENDING_CONFIRMATION"
+  },
+  {
+   "id": "C14",
+   "prompt": "tc 5 failed on rev B in alpha board",
+   "intent": "record_run",
+   "kind": "PENDING_CONFIRMATION"
+  },
+  {
+   "id": "C15",
+   "prompt": "log a major defect \"Console drops characters\" affects ALPHA-REQ-04 in alpha board",
+   "intent": "create_defect",
+   "kind": "PENDING_CONFIRMATION"
+  },
+  {
+   "id": "C16",
+   "prompt": "close defect ALPHA-DEF-01",
+   "intent": "update_defect_status",
+   "kind": "PENDING_CONFIRMATION"
+  },
+  {
+   "id": "C17",
+   "prompt": "invalidate run run_alpha_007 because wrong fixture",
+   "intent": "invalidate_run",
+   "kind": "PENDING_CONFIRMATION"
+  },
+  {
+   "id": "C18",
+   "prompt": "what's the weather today",
+   "intent": "unknown",
+   "kind": "UNSUPPORTED"
+  },
+  {
+   "id": "C19",
+   "prompt": "tell me a joke",
+   "intent": "unknown",
+   "kind": "UNSUPPORTED"
+  },
+  {
+   "id": "C20",
+   "prompt": "record ALPHA-TC-05 on rev B in alpha board",
+   "intent": "record_run",
+   "kind": "CLARIFICATION"
+  }
+ ]
+}

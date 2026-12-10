@@ -1,0 +1,12 @@
+erDiagram
+    PROJECT ||--o{ REVISION : has
+    PROJECT ||--o{ REQUIREMENT : defines
+    PROJECT ||--o{ TEST_CASE : owns
+    PROJECT ||--o{ DEFECT : tracks
+    REVISION ||--o{ TEST_RUN : tested_by
+    TEST_CASE ||--o{ TEST_RUN : executed_as
+    REQUIREMENT ||--o{ REQUIREMENT_TEST : maps
+    TEST_CASE ||--o{ REQUIREMENT_TEST : covered_by
+    DEFECT ||--o{ DEFECT_REQUIREMENT : affects
+    REQUIREMENT ||--o{ DEFECT_REQUIREMENT : affected
+    REVISION ||--o{ VERIFICATION_EVENT : records

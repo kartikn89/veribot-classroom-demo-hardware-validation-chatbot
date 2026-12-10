@@ -1,0 +1,93 @@
+{
+  "dataset": "PLACEHOLDER boards (not the real SBC data)",
+  "interpreter": "rule-based stand-in (NOT Qwen)",
+  "conversation": {
+    "n": 20,
+    "kind_accuracy": 1.0,
+    "median_latency_ms": 2.09,
+    "failures": []
+  },
+  "multi_turn": {
+    "n": 5,
+    "pass_rate": 1.0,
+    "scripts": [
+      {
+        "id": "M01",
+        "ok": true,
+        "got": [
+          "CLARIFICATION",
+          "PENDING_CONFIRMATION",
+          "SUCCESS"
+        ],
+        "expected": [
+          "CLARIFICATION",
+          "PENDING_CONFIRMATION",
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "M02",
+        "ok": true,
+        "got": [
+          "CLARIFICATION",
+          "SUCCESS"
+        ],
+        "expected": [
+          "CLARIFICATION",
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "M03",
+        "ok": true,
+        "got": [
+          "SUCCESS",
+          "BLOCKED"
+        ],
+        "expected": [
+          "SUCCESS",
+          "BLOCKED"
+        ]
+      },
+      {
+        "id": "M04",
+        "ok": true,
+        "got": [
+          "PENDING_CONFIRMATION",
+          "SUCCESS",
+          "REJECTED"
+        ],
+        "expected": [
+          "PENDING_CONFIRMATION",
+          "SUCCESS",
+          "REJECTED"
+        ]
+      },
+      {
+        "id": "M05",
+        "ok": true,
+        "got": [
+          "PENDING_CONFIRMATION",
+          "SUCCESS"
+        ],
+        "expected": [
+          "PENDING_CONFIRMATION",
+          "SUCCESS"
+        ]
+      }
+    ]
+  },
+  "retrieval": {
+    "n_queries": 10,
+    "bm25_only": {
+      "modes": [
+        "lexical-only"
+      ],
+      "recall@5": 0.95,
+      "precision@5": 0.783,
+      "mrr": 0.85,
+      "median_latency_ms": 1.23
+    },
+    "hybrid": "NOT MEASURED (run with --dense where the embedding model can be downloaded)"
+  }
+}
