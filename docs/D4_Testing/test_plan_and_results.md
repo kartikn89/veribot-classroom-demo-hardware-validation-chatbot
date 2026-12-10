@@ -62,5 +62,5 @@ Hybrid RRF outperforms BM25-only on semantic paraphrases (`0.8` vs `0.0` Recall@
 - Zero-BM25 semantic rescues (`mode="dense-only"`) were misreported by `evaluation/run_evaluation.py` as dense model degradation, and variable-length BM25 hit lists inflated `Precision@5`; both fixed in the 3-way `E-RETR-01` harness.
 
 ## 5. Evidence still to be collected by people
-- Screenshots of the running UI and of the Prayogshala environment (`evidence/screenshots/`) - **none were produced here**.
+- Local Chrome UI screenshots of all four tabs and hybrid search provenance are saved under `evidence/screenshots/ui_*.png`; screenshots of the institutional Prayogshala GPU environment remain to be collected.
 - Qwen transcripts and model smoke on the institutional A40 GPU (`E-MODEL-01`), institutional GPU environment inventory (`E-ENV-01`), and re-running `E-RETR-01` once the real SBC CSV data is imported.

@@ -12,4 +12,4 @@
 10. **No retention policy**; history is append-only and grows.
 11. **Streamlit shared runtime:** the model/encoder is cached per server process; two users share it.
 12. **Embeddings recomputed lazily** at search time, so the first search after many edits is slower.
-13. **UI polish untested by a human**; only a headless Streamlit run was executed.
+13. **Institutional GPU UI run pending.** All four Streamlit tabs (`Chat`, `Actions`, `Evidence`, `Search`) and hybrid/semantic search provenance were validated in Google Chrome on Windows 11 (`evidence/screenshots/ui_*.png`), while live Qwen-backed UI testing on the institutional GPU runtime remains pending.
