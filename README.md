@@ -21,9 +21,8 @@ Every claim below was produced by reading the actual source in this repository â
 6. [C4 Diagram (PlantUML)](#6-c4-diagram-plantuml)
 7. [Endpoint Flow and Hexagonal Design](#7-endpoint-flow-and-hexagonal-design)
 8. [Configuration Analysis](#8-configuration-analysis)
-9. [Recommendations for Improvement](#9-recommendations-for-improvement)
-10. [Subsystem Invocation Table](#10-subsystem-invocation-table)
-11. [Cross-Cutting Findings](#11-cross-cutting-findings)
+9. [Subsystem Invocation Table](#10-subsystem-invocation-table)
+
 
 ---
 
