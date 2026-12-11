@@ -1,0 +1,37 @@
+flowchart LR
+    User[User]
+    subgraph VeriBot[VeriBot application boundary]
+        UI[Streamlit UI\nChat / Actions / Evidence / Search]
+        Orch[Orchestrator\ninterpret / resolve / route]
+        Executor[ToolExecutor\nallowlisted reads and confirmed writes]
+        Services[Deterministic services\nCatalog / Runs / Defects / Verification]
+        Retrieval[Retrieval coordinator\nFTS5 BM25 + optional dense + RRF]
+        Repositories[Repositories\nSQL access]
+    end
+    Qwen[Qwen adapter\nintent and entity proposal]
+    Rules[Rule-based interpreter\nexplicitly selected simulation]
+    ModelCache[(Hugging Face model artifact/cache)]
+    SQLite[(SQLite database)]
+
+    User --> UI
+    UI -->|chat or structured action| Orch
+    Orch -->|one selected adapter per message| Qwen
+    Orch -. if rules selected instead .-> Rules
+    Qwen -->|proposal only| Orch
+    Rules -. simulated proposal only .-> Orch
+    Qwen -. loads model artifact .-> ModelCache
+    Orch -->|allowlisted operation| Executor
+    Executor --> Services
+    Services --> Repositories
+    Executor --> Repositories
+    UI -->|Search tab| Retrieval
+    Executor -->|conversational search read| Retrieval
+    Retrieval --> Repositories
+    Repositories --> SQLite
+
+    classDef optional stroke-dasharray: 5 5;
+    class Rules,ModelCache optional;
+    subgraph Legend[Legend]
+        OptionalKey[Dashed edge or outline = optional / configuration-dependent]
+    end
+    class OptionalKey optional;
