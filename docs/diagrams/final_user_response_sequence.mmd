@@ -1,0 +1,115 @@
+sequenceDiagram
+    actor User
+    participant UI as Streamlit UI
+    participant C as Session state
+    participant O as Orchestrator
+    participant I as Intent/entity pipeline
+    participant A as Configured interpreter adapter
+    participant R as ContextResolver / services
+    participant X as ToolExecutor
+    participant V as VerificationService
+    participant DB as SQLite repositories
+    participant D as DialogueManager
+    participant P as Deterministic response renderer
+
+    User->>UI: "Can I verify Project X Revision B?" (illustrative)
+    UI->>C: Load ConversationContext and chat from st.session_state
+    UI->>O: handle_message(context, text)
+    O->>C: Remember user message and update context after result
+    O->>I: classify_intent + extract_entities
+    I->>A: SingleInference invokes selected adapter once
+    Note over I,A: Intent and entity outputs are validated separately. Qwen proposes JSON; it does not decide the verification gate or execute tools.
+    Note over UI,O: When rules is selected, the UI labels the interpreter as simulated; pending confirmation remains distinct from a completed action outcome.
+    alt Interpreter unavailable or malformed output
+        A-->>I: unavailable or malformed proposal
+        I-->>O: ModelUnavailable or invalid proposal
+        O->>P: unavailable / clarification result
+        P-->>UI: Explain unavailable or ask for clarification
+        UI-->>User: No database mutation
+    else Valid proposal resolves to show_revision_status
+        A-->>I: Proposed intent and entities
+        I-->>O: Validated proposal
+        O->>R: Apply context defaults and resolve entities
+        R->>DB: Read catalog through services and repositories
+        DB-->>R: matching IDs or missing/ambiguous result
+        alt Missing or ambiguous entity
+            R-->>O: Clarification
+            O->>P: render clarification
+            P-->>UI: Ask which project/revision
+            UI-->>User: No write
+        else Resolved
+            R-->>O: Resolved read command
+            O->>X: execute_read(show_revision_status)
+            X->>V: current_decision(revision)
+            V->>DB: Read requirements, latest valid runs, defects
+            DB-->>V: Evidence
+            V-->>X: Derived decision and blockers
+            X->>DB: Read verification event history
+            X-->>O: Status and history
+            O->>P: render_read
+            P-->>UI: Deterministic status response
+            UI-->>User: Current status
+        end
+    else Valid proposal resolves to verify_revision
+        A-->>I: Proposed intent and entities
+        I-->>O: Validated proposal
+        O->>R: Apply context defaults and resolve entities
+        R->>DB: Read catalog through services and repositories
+        DB-->>R: matching IDs or missing/ambiguous result
+        alt Missing or ambiguous entity
+            R-->>O: Clarification
+            O->>P: render clarification
+            P-->>UI: Ask which project/revision
+            UI-->>User: No write
+        else Resolved
+            R-->>O: Resolved write command
+            O->>V: current_decision(revision), read-only preflight
+            V->>DB: Read verification evidence
+            DB-->>V: Requirements, runs, defects
+            V-->>O: Blocked/config error or eligible
+            alt Blocked or configuration error
+                O->>X: execute_read(show_revision_status) for explanation
+                X-->>O: Derived blockers; no event written
+                O->>P: render_gate
+                P-->>UI: Explain blockers; no verification event
+                UI-->>User: Verification not recorded
+            else Eligible
+                O->>D: request_confirmation (10-minute expiry)
+                D-->>UI: Pending action summary and confirmation controls
+                UI-->>User: Ask for explicit confirmation
+                User->>UI: Confirm
+                UI->>O: confirm(context)
+                O->>D: Confirm same-session, unexpired action
+                D-->>O: Confirmed command
+                O->>R: Revalidate resolved IDs and current context
+                R-->>O: Validated command or rejection
+                O->>X: execute_write(confirmed allowlisted command)
+                X->>DB: BEGIN IMMEDIATE; check idempotency key
+                X->>V: verify_revision(revision, same unit of work)
+                V->>DB: Read current evidence inside transaction
+                DB-->>V: Current requirements, runs, defects
+                V->>V: Re-evaluate deterministic gate
+                alt Gate still passes
+                    V->>DB: Insert immutable verification_event
+                    V-->>X: Recorded verification
+                    X->>DB: Record tool result and COMMIT
+                    X-->>O: Success result after commit
+                    O->>P: render_write
+                    P-->>UI: Verification recorded
+                    UI-->>User: Success
+                else Gate does not pass
+                    V-->>X: Blocked/configuration error; no success event
+                    X->>DB: Record outcome and COMMIT; no verification event
+                    X-->>O: Non-success result
+                    O->>P: render_write
+                    P-->>UI: Explain that verification was not recorded
+                    UI-->>User: No successful verification
+                end
+            end
+        end
+    else Other valid intent
+        Note over O: The interpreter proposes an intent. Search is a distinct read path; verification does not invoke retrieval.
+        O->>P: Render result for the selected intent
+        P-->>UI: Deterministic response
+        UI-->>User: Result or clarification
+    end

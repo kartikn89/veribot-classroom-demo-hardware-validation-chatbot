@@ -1,0 +1,64 @@
+flowchart TB
+    subgraph UI[Presentation: src/veribot/ui]
+        Streamlit[ui/app.py\nmain / chat / actions / evidence / search]
+        State[st.session_state\nConversationContext + rendered chat]
+    end
+    subgraph Runtime[Runtime and conversation]
+        Bootstrap[bootstrap.py\nbuild_runtime selects interpreter]
+        Orch[orchestrator.py\nhandle_message / handle_structured / confirm / cancel]
+        DM[dialogue/manager.py\nconfirmation lifecycle]
+        Resolver[dialogue/resolution.py\nContextResolver]
+        Validation[nlp/validation.py\nproposal and slot validation]
+        Intent[nlp/intent.py + nlp/entities.py\nseparate validation responsibilities]
+        Responses[responses.py\ndeterministic response rendering]
+    end
+    subgraph Interpretation[Interpretation: one configured adapter per message]
+        Single[SingleInference\ncreated per message; shares adapter proposal]
+        Qwen[llm/qwen.py\nTransformers + CUDA]
+        Rules[llm/rules.py\nexplicitly selected simulation stand-in]
+    end
+    subgraph Execution[Controlled execution]
+        Executor[tools/executor.py\nallowlisted read / confirmed write tools]
+        Services[services/*\nCatalog / Runs / Defects / Verification]
+        Verify[services/verification.py\nevaluate_verification / current_decision / verify_revision]
+    end
+    subgraph Persistence[Persistence and retrieval]
+        Repos[repositories/*\nSQL and schema constraints]
+        DB[(SQLite)]
+        Retrieval[retrieval/coordinator.py\nquery / fusion / materialization]
+        FTS[FTS5 / BM25 lexical retrieval\nSearchRepo]
+        Dense[Dense retrieval\nSentenceTransformerEncoder; CPU]
+    end
+
+    Bootstrap -->|selects and supplies one adapter| Orch
+    Bootstrap --> Retrieval
+    Streamlit -->|messages and structured actions| Orch
+    Streamlit <--> State
+    Orch --> Intent --> Single
+    Single -->|when Qwen selected| Qwen
+    Single -. when rules selected .-> Rules
+    Intent --> Validation
+    Orch --> Resolver
+    Resolver --> Services
+    Orch -->|read or confirmed command| Executor
+    Orch -. read-only verification preflight .-> Verify
+    Orch --> DM
+    DM --> State
+    Executor --> Services --> Verify
+    Verify --> Repos --> DB
+    Services --> Repos
+    Executor --> Repos
+    Orch --> Responses --> Streamlit
+    Streamlit -->|Search tab entry| Retrieval
+    Executor -->|search read intent entry| Retrieval
+    Retrieval --> FTS
+    Retrieval -. optional dense ranking .-> Dense
+    FTS --> Repos
+    Dense --> Repos
+
+    classDef optional stroke-dasharray: 5 5;
+    class Rules,Dense optional;
+    subgraph Legend[Legend]
+        OptionalKey[Dashed edge or outline = optional / configuration-dependent]
+    end
+    class OptionalKey optional;

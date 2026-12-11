@@ -2,7 +2,7 @@
 
 **BITS Pilani WILP - Conversational AI (S1-26_AIMLCZG521) - Assignment 1, Phase I - Group 50**\
 **Technical Report**\
-Team: Sugan Gowtham [Reg No. - to be filled], Leo Raj [Reg No. - to be filled], Karthik [Reg No. - to be filled], Rajendra Prasad (2022AC05451)\
+Team: Sugan Gowtham [2025AA05071], Leo Raj [Reg No. - to be filled], Kartik Natarajan [2025AA05098], Rajendra Prasad (2022AC05451)\
 Repository: [GitHub URL - to be filled] (tag `assignment-1`) - Video: [Microsoft Stream link - to be filled]
 
 > **Draft status.** This report was assembled from the repository at build time. Items in square brackets, the SBC-specific requirements, screenshots, Qwen/GPU results, hybrid-retrieval measurements and the video are **not yet available** and are marked as such. Nothing in this report claims them.
@@ -38,7 +38,7 @@ No physical measurement or instrument control; no authentication or multi-user p
 | O3 | Ambiguous input produces a clarification and no write | T-CONV-03 tests, transcript `UC2` |
 | O4 | Responses distinguish success, simulation, failure, pending approval, blocked, unavailable | T-RESULT-01/03 tests |
 | O5 | Natural-language outage never blocks the structured path | T-CONV-02 tests, transcript `NEG3` |
-| O6 | **[FROM RAJ/KARTHIK]** quantitative acceptance targets per requirement (e.g. thresholds, units) | verification matrix |
+| O6 | **[DOMAIN OWNER/TEAM TO CONFIRM]** quantitative acceptance targets per requirement (e.g. thresholds, units) | verification matrix |
 
 ### Functional requirements
 FR-01 to FR-10 and NFR-01 to NFR-11 are defined in `docs/D2_Architecture/01_requirements_traceability.md` and traced to tests in `docs/D4_Testing/traceability_results.md`. Domain requirements for the SBC itself are **[FROM RAJ]**.
@@ -60,7 +60,7 @@ Phase II extension (planned, not built): **[team to confirm with faculty]** e.g.
 Functional requirements FR-01..FR-10 and non-functional requirements NFR-01..NFR-11 are in the D2 traceability document. Objectives O1-O6 and their measurements are listed in Section 2. Every requirement is traced to executed tests in Section 9 (generated from a real run).
 
 # 4. Architecture and data flow
-The architecture is Karthik's D2 design: a Streamlit conversation and structured UI; a custom orchestrator; separate intent and entity proposals from Qwen validated as untrusted output; a context resolver; a confirmation and idempotency gate; an allowlisted executor; deterministic services; a pure verification policy; repositories that alone contain SQL; and a retrieval coordinator (FTS5/BM25, CPU Sentence Transformers, RRF).
+The D2 architecture documentation prepared by Kartik, incorporating collaborative design discussions and AI-assisted inputs, described the proposed system architecture. The current implementation includes a Streamlit conversation and structured UI; a custom orchestrator; intent and entity outputs proposed by the selected interpreter (Qwen or the explicitly selected rule-based stand-in) and validated as untrusted output; a context resolver; confirmation and idempotency controls; an allowlisted executor; deterministic services; a pure verification policy; repositories that alone contain SQL; and a retrieval coordinator (FTS5/BM25, CPU Sentence Transformers, RRF). The implementation may adapt D2 proposals; the list describes the inspected system and does not imply that every proposal was implemented exactly as designed.
 
 ![High-level architecture (from the D2 documents)](../docs/diagrams/architecture.png){width=100%}
 
@@ -534,7 +534,7 @@ Statuses come only from executed tests. `NOT AUTOMATED` rows still need the revi
 
 # 10. Limitations
 
-1. **Real data missing.** Raj's SBC requirements and Karthik's verification matrix were not available; the demo uses clearly labelled placeholder boards. No quantitative acceptance metric is encoded yet.
+1. **Real data missing.** The project-specific SBC requirements and verification matrix were not available; the demo uses clearly labelled placeholder boards. No quantitative acceptance metric is encoded yet.
 2. **Qwen never run by this build.** The adapter is written for the pinned Transformers stack but untested on the A40; response quality, JSON validity rate and latency of Qwen2.5-3B are unknown (E-MODEL-01).
 3. **Retrieval quality measured only on a tiny placeholder corpus, partly with post-hoc queries (`E-RETR-01`).** 17 records, 18 queries; Q11-Q18 were written after earlier results were seen. On the 10 pre-registered queries Hybrid and Dense-only tie (Recall@5 1.000, MRR 0.900) and BM25-only reaches 0.950 / 0.850. The value of RRF over dense-only retrieval is therefore unproven. Re-run `evaluation/run_evaluation.py --dense` with queries labelled in advance from the real SBC requirements.
 4. **Stand-in interpreter is regex-based** and was authored together with its evaluation prompts; its accuracy says nothing about Qwen or about unseen phrasing.
@@ -552,7 +552,7 @@ Statuses come only from executed tests. `NOT AUTOMATED` rows still need the revi
 # 11. Individual contribution matrix
 | Member | Registration No. | Technical contribution (proposed) | Video timestamp | Demonstrated component | Repository evidence |
 |---|---|---|---|---|---|
-| Karthik | [Reg] | Verification engine and transactions | [mm:ss-mm:ss] | [execution] | [commits - to be filled after pushing] |
+| Kartik Natarajan | 2025AA05098 | **Primary contribution: Patshala Runtime Reconnaissance, Initial Model Feasibility and D2 Technical Planning.**<br>**Patshala reconnaissance (Kartik's account):** inspected the lab runtime, Python version, available storage, storage persistence, and GPU constraints. Exact Patshala Python and free-storage values are not recorded in the reviewed repository evidence. The D2 inventory separately records local Python 3.13.7 and an institutional RunPod/A40/Python 3.12 profile supplied by the brief; those are not Patshala session measurements.<br>**Model feasibility:** selected Qwen 3B as an initial candidate based on the A10 GPU Kartik reports was available in Patshala, and tried the smaller model as an initial feasibility experiment before considering larger configurations. This was not a comparative benchmark or production-performance evaluation; the experiment's runtime/framework and measurements are not recorded here.<br>**Dependency/runtime and verification planning:** investigated package and Python compatibility and runtime constraints, and identified SQL schema requirements and verification tests for subsequent implementation. These were planning activities, not application dependency-stack, final schema, verification-service, or test-suite authorship.<br>**D2 documentation and handoff:** documented and consolidated requirements traceability, system/component architecture, data model, conversational design, technology decisions, environment constraints, and the D2-to-D3 handoff. The documentation incorporated AI-assisted inputs and collaborative design discussions; proposed design decisions were not necessarily implemented exactly as written.<br>**Challenge and resolution (draft for Kartik to review and confirm):** determining feasibility within Patshala's runtime constraints required investigating its runtime, storage persistence, Python environment, and available compute; Kartik reports selecting Qwen 3B for an initial trial on the available A10 before considering larger configurations, then documenting dependency, schema, and verification-test requirements for the subsequent implementation. This is an initial feasibility step, not a comparative benchmark or verified deployment outcome. | `35b77a6`, `930c1c9`, `cf1e617` (PR #1 merge), `7b8d3de`; `docs/D2_Architecture/01_requirements_traceability.md`, `docs/D2_Architecture/02_system_architecture.md`, `docs/D2_Architecture/03_component_design.md`, `docs/D2_Architecture/04_data_model.md`, `docs/D2_Architecture/05_conversational_design.md`, `docs/D2_Architecture/06_technology_decisions.md`, `docs/D2_Architecture/07_D3_implementation_handoff.md`, `docs/D2_Architecture/environment_inventory.md`; initial setup in `README.md` and `.gitignore` | [Kartik to add video timestamp and demo reference] | Patshala runtime reconnaissance, initial Qwen 3B feasibility experiment, and D2 technical planning; no implementation authorship claimed |
 | Leo Raj | [Reg] | Data model, requirements data, importer | [mm:ss-mm:ss] | [execution] | [commits] |
 | Rajendra Prasad | 2022AC05451 | Hybrid retrieval (`FTS5/BM25` + CPU `MiniLM` + `RRF`), `E-RETR-01` 3-way evaluation harness, traceability & D4 testing | [mm:ss-mm:ss] | Hybrid search provenance, `run_evaluation.py --dense`, `trace_report.py` (126/126 tests) | `206d4b6`, `7d9a58c`, `60af2a5` (+ review-fix commit on PR #2) |
 | Sugan Gowtham | [Reg] | Conversation layer, UI | [mm:ss-mm:ss] | [execution] | [commits] |
