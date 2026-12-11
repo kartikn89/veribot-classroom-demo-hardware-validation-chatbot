@@ -1,0 +1,18 @@
+@startuml
+title C4 Container - VeriBot (grounded in app.py, src/veribot/ui/app.py, orchestrator.py, llm/qwen.py, repositories/db.py + sqlite_repos.py)
+!include <C4/C4_Container>
+
+Person(user, "VeriBot user", "Test engineer / design engineer / verification lead / contributor")
+
+System_Boundary(veribot, "VeriBot") {
+  Container(ui, "Streamlit UI", "Python, Streamlit", "app.py -> src/veribot/ui/app.py. Chat tab + structured Actions forms. Holds no SQL, enforces no policy.")
+  Container(orch, "Orchestrator", "Python", "src/veribot/orchestrator.py. Interpretation -> validation -> resolution -> confirmation -> execution -> response pipeline. Contains no SQL and no business policy.")
+  Container(qwen, "Qwen2.5-3B-Instruct adapter", "Hugging Face Transformers", "src/veribot/llm/qwen.py. Lazy-loaded; proposes {intent, entities} JSON from one inference. Output is always treated as untrusted text.")
+  ContainerDb(db, "SQLite database", "SQLite3, WAL, FTS5", "repositories/db.py + sqlite_repos.py. Source of truth for projects/revisions/requirements/tests/runs/defects/verification_event/tool_execution_log, plus search_fts (BM25) and search_embedding (dense vectors) for retrieval.")
+}
+
+Rel(user, ui, "Chats / fills forms", "HTTP (local Streamlit session)")
+Rel(ui, orch, "handle_message() / handle_structured() / confirm() / cancel()", "in-process call")
+Rel(orch, qwen, "propose(message, context_summary)", "in-process call (lazy model load)")
+Rel(orch, db, "reads/writes via Services + ToolExecutor + Database.unit_of_work()", "sqlite3 (BEGIN IMMEDIATE for writes)")
+@enduml

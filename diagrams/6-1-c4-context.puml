@@ -1,0 +1,24 @@
+@startuml
+title C4 Context - VeriBot (grounded in docs/D1_Requirements/Requirements.md target-users table; grep confirmed no outbound integrations in src/)
+!include <C4/C4_Context>
+
+Person(engineer, "Test engineer", "Runs bench/lab tests on a board revision; logs runs, asks what is pending")
+Person(designer, "Hardware design engineer", "Owns requirements, fixes defects; asks what a defect affects / blocks")
+Person(lead, "Verification lead / project maintainer", "Signs off a revision as verified; asks what is still open")
+Person(contributor, "Open-source contributor", "Volunteers tests or reports defects in plain language")
+
+System(veribot, "VeriBot", "Conversational verification coordinator for open-hardware prototype testing. Enforces the verification gate: a revision cannot be verified while mandatory tests are incomplete or major/critical defects are open.")
+
+Rel(engineer, veribot, "Logs test runs, asks revision status", "chat / structured form")
+Rel(designer, veribot, "Logs/updates defects, asks what blocks a requirement", "chat / structured form")
+Rel(lead, veribot, "Requests verification, reviews blockers", "chat / structured form")
+Rel(contributor, veribot, "Reports defects, searches requirements/tests", "chat / structured form")
+
+note right of veribot
+  No external system integrations in Phase I: a repo-wide grep for
+  requests./urllib/httpx/socket./http(s):// in src/veribot turned up
+  no outbound calls. The only network dependency is the one-time
+  Hugging Face Hub download of Qwen2.5-3B-Instruct weights at model
+  load (llm/qwen.py), not a runtime integration VeriBot calls per message.
+end note
+@enduml

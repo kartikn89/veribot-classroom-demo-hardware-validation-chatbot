@@ -1,0 +1,34 @@
+@startuml
+title UC4 (blocked path) - grounded in orchestrator.py _prepare_write pre-check, services/verification.py gate rules
+
+actor User
+participant "Orchestrator" as ORCH
+participant "ContextResolver" as RES
+participant "VerificationService" as VSVC
+participant "ToolExecutor" as EXEC
+participant "Database / UnitOfWork" as DB
+
+User -> ORCH : handle_message(ctx, "verify rev B in alpha board")
+ORCH -> RES : resolve(proposal, ctx)
+RES --> ORCH : ResolvedCommand("verify_revision", {revision_id=B})
+ORCH -> VSVC : current_decision(revision_id)  "// read-only pre-check, orchestrator.py:129"
+VSVC -> DB : read()  "// plain BEGIN, no lock held after"
+VSVC -> VSVC : evaluate_verification(evidence)
+note right of VSVC
+  G2 TEST_BLOCKED: ALPHA-TC-02 newest valid run BLOCKED
+  G2 TEST_FAILED:  ALPHA-TC-04 newest valid run FAILED
+  G1 NOT_EXECUTED: ALPHA-TC-05 has no valid run
+  G3 DEFECT_BLOCKS: ALPHA-DEF-01 (MAJOR, OPEN) linked to ALPHA-REQ-03
+end note
+VSVC --> ORCH : VerificationDecision(permitted=False, configuration_error=False, blockers=[...])
+alt d.configuration_error or not d.permitted (orchestrator.py:130)
+  ORCH -> EXEC : execute_read("show_revision_status", args)
+  EXEC --> ORCH : OperationResult(BLOCKED, ..., {blockers, standings, passed=2, total=5})
+  ORCH -> ORCH : render_gate(data, res)  "// responses.py:75-89"
+  ORCH --> User : ConversationResult(BLOCKED,\n"I can't verify this revision. No verification event was recorded.\n\nRevision B: the gate currently blocks verification (2/5 mandatory tests passing).\n\nBlockers:\n- TEST_BLOCKED ...\n- TEST_FAILED ...\n- NOT_EXECUTED ...\n- DEFECT_BLOCKS ...")
+  note over ORCH, EXEC
+    DialogueManager.request_confirmation is NEVER called on this path.
+    No PendingAction is created; nothing can later be "confirmed" into existence.
+  end note
+end
+@enduml

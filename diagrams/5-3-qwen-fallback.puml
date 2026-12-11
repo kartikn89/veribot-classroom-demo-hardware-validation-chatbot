@@ -1,0 +1,39 @@
+@startuml
+title NEG3 - grounded in llm/qwen.py (ModelUnavailable), orchestrator.py _interpret_and_process, bootstrap.py build_adapter, ui/app.py Actions tab
+
+actor User
+participant "Orchestrator" as ORCH
+participant "QwenAdapter" as QWEN
+participant "DialogueManager" as DLG
+participant "ToolExecutor" as EXEC
+
+User -> ORCH : handle_message(ctx, "verify rev A in beta board")
+ORCH -> ORCH : adapter is not None -> _interpret_and_process()
+ORCH -> QWEN : SingleInference(adapter).propose(text, ctx.summary())
+QWEN -> QWEN : _load()  "// torch.cuda.is_available() is False"
+QWEN --> ORCH : raise ModelUnavailable("no CUDA GPU is visible to PyTorch")
+ORCH -> ORCH : except ModelUnavailable (orchestrator.py:99-100)
+ORCH --> User : ConversationResult(MODEL_UNAVAILABLE,\nunavailable_text(...) =\n"Natural-language interpretation is unavailable right now\n(simulated outage for this transcript). Nothing was executed.\nYou can retry later, or use the **structured forms** in the\nActions tab (they use the same confirmation and verification rules).")
+note right of ORCH
+  No swap to RuleBasedInterpreter happens here.
+  self.adapter is still the (failing) QwenAdapter for the
+  rest of this process's lifetime; only a restart with
+  VERIBOT_INTERPRETER=rules (or =off) changes that.
+end note
+
+== user falls back to the structured form (bypasses the LLM adapter entirely) ==
+User -> ORCH : handle_structured(ctx, "verify_revision", {"revision": "rev_beta_a"})
+ORCH -> ORCH : _process(ctx, IntentProposal(..., "structured"), EntityProposal(ents), "structured")
+note right of ORCH
+  Same validator (nlp/validation.py) + resolver (dialogue/resolution.py)
+  + confirmation (dialogue/manager.py) + executor path as natural language -
+  only the interpretation step is skipped.
+end note
+ORCH -> DLG : request_confirmation(...)
+ORCH --> User : ConversationResult(PENDING_CONFIRMATION, "... I'll record a **successful verification event**.\n\n**Confirm?** This confirmation expires in 10 minutes. Nothing has been changed yet.")
+
+User -> ORCH : confirm(ctx)
+ORCH -> EXEC : execute_write(ConfirmedCommand)
+EXEC --> ORCH : OperationResult(SUCCESS, "Verification event recorded.", {occurred_at})
+ORCH --> User : ConversationResult(SUCCESS, "The verification event was recorded at 2026-12-10T07:43:18Z UTC.")
+@enduml

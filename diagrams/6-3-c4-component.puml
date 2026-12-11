@@ -1,0 +1,41 @@
+@startuml
+title C4 Component - Orchestrator container (grounded in orchestrator.py imports, lines 1-19, and the modules they call)
+!include <C4/C4_Component>
+
+Container_Boundary(orch, "Orchestrator container") {
+  Component(bootstrap, "bootstrap.py / config.py", "Python", "Composition root: build_runtime()/build_adapter() wire Settings -> Services -> RetrievalCoordinator -> adapter -> Orchestrator")
+  Component(orchestrator, "orchestrator.py: Orchestrator", "Python", "handle_message / handle_structured / confirm / cancel; _route, _process, _prepare_write, _clarify")
+  Component(intent, "nlp/intent.py: classify_intent", "Python", "Validates adapter JSON into IntentProposal")
+  Component(entities, "nlp/entities.py: extract_entities, SingleInference", "Python", "Shares one adapter.propose() call between intent+entity extraction")
+  Component(validation, "nlp/validation.py", "Python", "extract_json_object, validate_intent_object, validate_entities_object, validate_proposal (required-slot checks)")
+  Component(llmbase, "llm/base.py: LLMAdapter (Protocol), ModelUnavailable", "Python", "Adapter port")
+  Component(qwen, "llm/qwen.py: QwenAdapter", "Transformers", "Institutional adapter")
+  Component(rules, "llm/rules.py: RuleBasedInterpreter", "Python regex", "Deployment-time GPU-less stand-in, flagged simulated=True")
+  Component(dlgmanager, "dialogue/manager.py: DialogueManager", "Python", "request_confirmation, confirm, cancel, clear_after_execution")
+  Component(resolution, "dialogue/resolution.py: ContextResolver", "Python", "apply_defaults, resolve (ambiguity -> Clarification), revalidate")
+  Component(state, "dialogue/state.py: ConversationContext, PendingAction, PendingClarification", "Python", "Per-session dialogue state (Streamlit session_state)")
+  Component(services, "services/*.py: CatalogService, RunService, DefectService, VerificationService", "Python", "Application core / use cases")
+  Component(executor, "tools/executor.py: ToolExecutor", "Python", "Allowlisted read/write dispatch; idempotency log; ConfirmedCommand only")
+  Component(retrieval, "retrieval/coordinator.py: RetrievalCoordinator", "Python + numpy", "Lexical (FTS5/BM25) + dense (Sentence-Transformer CPU) -> RRF fusion")
+  Component(repos, "repositories/sqlite_repos.py, repositories/db.py", "sqlite3", "Only module family containing SQL; Database.unit_of_work() = BEGIN IMMEDIATE / COMMIT")
+  Component(responses, "responses.py", "Python", "Outcome-aware rendering: render_read, render_write, render_gate, unavailable_text")
+}
+
+Rel(bootstrap, orchestrator, "constructs with Services, RetrievalCoordinator, adapter, Clock")
+Rel(orchestrator, intent, "classify_intent(shared, text, ctx.summary())")
+Rel(orchestrator, entities, "extract_entities(shared, text, ctx.summary())")
+Rel(intent, validation, "validate_intent_object")
+Rel(entities, validation, "validate_entities_object")
+Rel(entities, llmbase, "SingleInference wraps LLMAdapter")
+Rel(llmbase, qwen, "implemented by")
+Rel(llmbase, rules, "implemented by")
+Rel(orchestrator, resolution, "apply_defaults / resolve / revalidate")
+Rel(orchestrator, dlgmanager, "request_confirmation / confirm / cancel")
+Rel(dlgmanager, state, "reads/writes ConversationContext.pending / .clarification")
+Rel(orchestrator, executor, "execute_read / execute_write")
+Rel(executor, services, "delegates to Catalog/Run/Defect/VerificationService")
+Rel(services, repos, "Database.unit_of_work() / Database.read()")
+Rel(executor, retrieval, "search() for the 'search' intent")
+Rel(retrieval, repos, "SearchRepo FTS5 queries + embedding rows")
+Rel(orchestrator, responses, "render_read / render_write / render_gate / unavailable_text")
+@enduml

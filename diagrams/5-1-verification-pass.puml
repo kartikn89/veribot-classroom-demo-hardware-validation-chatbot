@@ -1,0 +1,47 @@
+@startuml
+title UC4 (pass path) - grounded in orchestrator.py, dialogue/manager.py, tools/executor.py, services/verification.py, repositories/db.py
+
+actor User
+participant "Orchestrator" as ORCH
+participant "ContextResolver" as RES
+participant "DialogueManager" as DLG
+participant "ToolExecutor" as EXEC
+participant "VerificationService" as VSVC
+participant "Database / UnitOfWork" as DB
+
+User -> ORCH : handle_message(ctx, "verify rev A in beta board")
+ORCH -> ORCH : _interpret_and_process() / classify_intent() + extract_entities()
+ORCH -> RES : apply_defaults() + resolve(proposal, ctx)
+RES --> ORCH : ResolvedCommand("verify_revision", {revision_id}, labels)
+ORCH -> VSVC : current_decision(revision_id)  "// pre-check in _prepare_write"
+VSVC -> DB : read()  "// plain BEGIN"
+DB --> VSVC : VerificationEvidence
+VSVC --> ORCH : VerificationDecision(permitted=True, configuration_error=False)
+note right of ORCH
+  d.configuration_error is False and d.permitted is True,
+  so _prepare_write (orchestrator.py:126-141) proceeds
+  to confirmation instead of short-circuiting.
+end note
+ORCH -> ORCH : _summary(cmd) ->\n"The current evidence passes for Beta Board revision A: ...\nI'll record a **successful verification event**."
+ORCH -> DLG : request_confirmation(ctx, cmd, summary, source)
+DLG --> ORCH : PendingAction(idempotency_key, expires_at=+600s)
+ORCH --> User : ConversationResult(PENDING_CONFIRMATION,\n"... Confirm? This confirmation expires in 10 minutes.\nNothing has been changed yet.")
+
+User -> ORCH : handle_message(ctx, "confirm")
+ORCH -> DLG : confirm(ctx)
+DLG --> ORCH : ("ok", ConfirmedCommand)
+ORCH -> RES : revalidate(intent, args)
+RES --> ORCH : None  "// reference still exists"
+ORCH -> EXEC : execute_write(ConfirmedCommand)
+EXEC -> DB : unit_of_work(write=True)  "// BEGIN IMMEDIATE (db.py:68)"
+EXEC -> DB : uow.exec_log.get(idempotency_key)  "// miss: no prior outcome"
+EXEC -> VSVC : verify_revision(revision_id, actor=session_id, uow=uow)
+VSVC -> DB : load_evidence(uow, revision_id)  "// same transaction, same lock"
+VSVC -> VSVC : evaluate_verification(evidence)  "// pure function"
+VSVC -> DB : uow.events.add(VerificationEvent)
+VSVC --> EXEC : VerificationResult(decision, event, SUCCESS)
+EXEC -> DB : uow.exec_log.put(key, ..., "SUCCESS", ...)
+DB -> DB : COMMIT  "// db.py:73, only on clean exit"
+EXEC --> ORCH : OperationResult(SUCCESS, "Verification event recorded.", {event_id, occurred_at})
+ORCH --> User : ConversationResult(SUCCESS,\n"The verification event was recorded at 2026-12-10T07:43:18Z UTC.")
+@enduml

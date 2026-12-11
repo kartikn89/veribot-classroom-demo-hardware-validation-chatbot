@@ -1,0 +1,33 @@
+@startuml
+title T-CONV-03/04 - grounded in dialogue/resolution.py _choose, orchestrator.py _clarify/_answer_clarification
+
+actor User
+participant "Orchestrator" as ORCH
+participant "ContextResolver" as RES
+participant "DialogueManager" as DLG
+
+User -> ORCH : handle_message(ctx, "record the single byte test as passed on rev A")
+ORCH -> ORCH : classify_intent -> "record_run"; extract_entities -> {test:"single byte", revision:"A", result:"passed"}
+ORCH -> RES : resolve(proposal, ctx)
+RES -> RES : _choose("single byte", tests, kind="test case", ...)
+note right of RES
+  Two TestCase rows' titles both contain tokens matching
+  "single" and "byte" (e.g. TC-1, TC-2) -> len(found) > 1
+end note
+RES --> ORCH : Clarification("I found 2 test cases matching 'single byte'.\nWhich one do you mean?",\nslot="test", options=[{label:"TC-1 – ...", value:"@id:T1"},\n{label:"TC-2 – ...", value:"@id:T2"}])
+ORCH -> ORCH : _clarify(ctx, c, source, simulated)
+ORCH -> ORCH : ctx.pending = None  "// any armed action is dropped (orchestrator.py:179)"
+ORCH -> ORCH : ctx.clarification = PendingClarification("record_run", {...}, "test", question, options, source)
+ORCH --> User : ConversationResult(CLARIFICATION,\n"I found 2 test cases matching 'single byte'. Which one do you mean?\n1. TC-1 – ...\n2. TC-2 – ...", options=[...])
+
+User -> ORCH : handle_message(ctx, "2")
+ORCH -> ORCH : _route(): ctx.clarification is set -> _answer_clarification(ctx, "2")
+ORCH -> ORCH : cl.options set -> regex finds digit 2 -> value = cl.options[1]["value"] = "@id:T2"
+ORCH -> ORCH : ents = {**cl.entities, "test": "@id:T2"}; ctx.clarification = None
+ORCH -> ORCH : _process(ctx, IntentProposal("record_run", 1.0, cl.source), EntityProposal(ents), cl.source)\n"// re-enters normal validation + resolution, as FRESH input"
+ORCH -> RES : resolve(...)  "// ID_PREFIX '@id:' resolves directly to TC-2, no further ambiguity"
+RES --> ORCH : ResolvedCommand("record_run", {test_case_id:"T2", revision_id:"R1", result:"PASS"}, labels)
+ORCH -> ORCH : _prepare_write(ctx, cmd, source, simulated)
+ORCH -> DLG : request_confirmation(ctx, cmd, summary, source)
+ORCH --> User : ConversationResult(PENDING_CONFIRMATION,\n"I'll record a **PASS** run for TC-2 (...) on ...\n\n**Confirm?** ...")
+@enduml
